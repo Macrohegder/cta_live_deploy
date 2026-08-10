@@ -7,6 +7,14 @@ as part of the 2026-07-07 Agent boundary cleanup.
 
 from __future__ import annotations
 
+# Ensure risk_parity_strategy modules are importable when running from another agent.
+import sys
+from pathlib import Path
+
+_RPS_ROOT = Path(__file__).resolve().parents[2] / "risk_parity_strategy"
+if str(_RPS_ROOT) not in sys.path:
+    sys.path.insert(0, str(_RPS_ROOT))
+
 import os
 from typing import Any, Dict, List, Tuple
 
@@ -18,6 +26,22 @@ def _get_qmt_market(code: str) -> str:
     if code.startswith("5") or code.startswith("11"):
         return "SH"
     return "SZ"
+
+
+def _resolve_name(code: str, universe: Dict[str, Tuple[str, str]]) -> str | None:
+    """Resolve the display name; fall back to etf metadata for out-of-pool codes.
+
+    The residual-sweep cash leg (default 511360) may carry weight without
+    being part of the configured pool; it must still enter the trade plan.
+    """
+    if code in universe:
+        return universe[code][0]
+    try:
+        from config.etf_metadata import get_name
+
+        return get_name(code)
+    except Exception:
+        return None
 
 
 def generate_trade_plan(
@@ -48,7 +72,11 @@ def generate_trade_plan(
     basket_rows: List[Dict[str, object]] = []
 
     for code in latest_weights.index:
-        if code not in universe or code not in latest_prices:
+        if code not in latest_prices:
+            continue
+
+        name = _resolve_name(code, universe)
+        if name is None:
             continue
 
         target_weight = float(latest_weights[code])
@@ -56,7 +84,6 @@ def generate_trade_plan(
             continue
 
         price = float(latest_prices[code])
-        name = universe[code][0]
         market = _get_qmt_market(code)
 
         target_mv = target_weight * capital
