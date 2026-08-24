@@ -364,7 +364,7 @@ def run_paper(runner_config: dict, arg_date: str | None, dry_run: bool) -> int:
         print(f"{r['continuous']:<14}{r['live_vt_symbol']:<14}{r['target_lots']:>8}"
               f"{r['close']:>12}{r['notional']:>16,.0f}{r['weight']:>9.2%}")
     print("-" * 96)
-    print(f"非零持仓: {len(nonzero)}/42   gross_exposure={gross:.3f}x   当日模拟成交 {len(final_blotter)} 笔（全程 {len(engine.blotter)} 笔）")
+    print(f"非零持仓: {len(nonzero)}/{len(rows)}   gross_exposure={gross:.3f}x   当日模拟成交 {len(final_blotter)} 笔（全程 {len(engine.blotter)} 笔）")
     if stale:
         print(f"*** STALE WARNING: 数据最新日线 {end_date} 距今超过 {stale_warn_days} 个日历日 ***")
 

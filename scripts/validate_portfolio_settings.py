@@ -29,9 +29,9 @@ STRATEGY_PARAM_KEYS = [
     "carry_symbols", "carry_dir", "rule_fdm",
 ]
 
-# 本部署（paper_cmd42_lf）的关键参数护栏：capital/max_leverage/long_flat 为硬性风控口径，
-# idm 随品种池重算（只校验为正数，不锁定具体值）
-EXPECTED = {"capital": 10_000_000, "max_leverage": 5.0, "long_flat": 1}
+# 默认护栏来自首个部署 paper_cmd42_lf；其他账户可在 runner_config 用 "expected" 键覆盖：
+# capital/max_leverage/long_flat 为硬性风控口径，idm 随品种池重算（只校验为正数，不锁定具体值）
+EXPECTED_DEFAULT = {"capital": 10_000_000, "max_leverage": 5.0, "long_flat": 1}
 
 CONTINUOUS_RE = re.compile(r"^[A-Z]{1,2}88[89]\.(SHFE|DCE|CZCE|INE)$")
 LIVE_SYMBOL_RE = re.compile(r"^[A-Z]{1,2}\d{3,4}$")
@@ -86,7 +86,8 @@ def main() -> int:
         warn(f"源配置缺策略参数键（将落策略类默认值）: {missing_params}")
     else:
         ok(f"源配置覆盖全部 {len(STRATEGY_PARAM_KEYS)} 个策略参数键")
-    for key, expected in EXPECTED.items():
+    expected_map = runner.get("expected", EXPECTED_DEFAULT)
+    for key, expected in expected_map.items():
         actual = sc.get(key)
         if actual == expected or (isinstance(actual, (int, float)) and float(actual) == float(expected)):
             ok(f"关键参数 {key}={actual}（预期 {expected}）")
@@ -113,7 +114,7 @@ def main() -> int:
         if missing:
             fail(f"{dict_key} 缺 {len(missing)} 项: {missing[:5]}{'...' if len(missing) > 5 else ''}")
         else:
-            ok(f"{dict_key} 覆盖全部 42 项")
+            ok(f"{dict_key} 覆盖全部 {len(vt_symbols)} 项")
 
     # ---- 4. live_contracts.json ----
     live_path = DEPLOY_ROOT / runner.get("live_contracts_path", "")
@@ -127,7 +128,7 @@ def main() -> int:
         if missing_live:
             fail(f"live_contracts.json 缺 {len(missing_live)} 项: {missing_live[:5]}")
         else:
-            ok("live_contracts.json 覆盖全部 42 项")
+            ok(f"live_contracts.json 覆盖全部 {len(vt_symbols)} 项")
         for s in vt_symbols:
             entry = contracts.get(s)
             if not entry:
@@ -164,7 +165,7 @@ def main() -> int:
                 warn(f"{s} 最新日线 {last_date}（{age} 天前，>{stale_days} 天）")
         n_fail_data = sum(1 for lv, m in results if lv == "FAIL" and "ClickHouse 无日线" in m)
         if n_fail_data == 0:
-            ok(f"ClickHouse 42 个连续合约均有日线数据（新鲜度阈值 {stale_days} 天）")
+            ok(f"ClickHouse {len(vt_symbols)} 个连续合约均有日线数据（新鲜度阈值 {stale_days} 天）")
     except Exception as e:
         fail(f"ClickHouse 数据检查异常: {e}")
 
