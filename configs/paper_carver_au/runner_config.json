@@ -1,0 +1,16 @@
+{
+  "_comment": "paper_carver_au — AU 沪金单品种 Carver 双向连续 forecast paper 账户（2026-08-21 建立，复刻 paper_carver_lh 形态）。策略参数唯一来源 = /root/quant/portfolio_strategy/configs/futures_carver_au889_paper.json（只读注入，禁止复制进本仓库）。资金 200 万 = 2 实例（v13/v13b 组合实验 + WFO 验证结论，用户 2026-08-21 决策）。信号合约 AU889.SHFE（数据已核查无失真），live 合约映射仅用于手数落地展示。PAPER ONLY，无实盘下单路径。",
+  "account": "paper_carver_au",
+  "mode": "paper",
+  "strategy_config_path": "/root/quant/portfolio_strategy/configs/futures_carver_au889_paper.json",
+  "strategy_module_path": "/root/quant/portfolio_strategy",
+  "live_contracts_path": "configs/paper_carver_au/live_contracts.json",
+  "log_dir": "logs/portfolio_carver_au",
+  "warmup_trading_days": 326,
+  "stale_data_warn_days": 5,
+  "expected": {
+    "capital": 2000000,
+    "max_leverage": 3.0,
+    "long_flat": 0
+  }
+}

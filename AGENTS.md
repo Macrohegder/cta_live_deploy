@@ -76,3 +76,23 @@ cta_live_deploy/
 - 换月：`--update-contracts` 用 rqdatac 主力规则生成 `configs/paper_cmd42_lf/live_contracts.json`（crontab 每周一 08:50）。
 - 日志：`logs/portfolio_cmd42_lf/target_<date>.json`；crontab `40 23 * * 1-5` 每日运行（rq_data 23:00 更新之后）。
 - 2026-08-04 建立；部署报告 `/root/quant/tasks/results/2026-08-04-cta_live_deploy-cmd42-lf-paper-deploy.md`。
+
+## 组合策略 paper 运行器（paper_carver_au）
+
+- 2026-08-21 建立：AU889 Carver 双向连续 forecast paper，2 实例口径（资金 200 万，vol_target 10%），复刻 paper_carver_lh 形态。
+- 配置 `configs/paper_carver_au/runner_config.json`；策略参数唯一来源 = `/root/quant/portfolio_strategy/configs/futures_carver_au889_paper.json`（只读注入）。信号 AU889.SHFE，live 合约映射（当前 AU2610）仅用于手数落地展示。
+- 日志 `logs/portfolio_carver_au/target_<date>.json`；crontab `40 23 * * 1-5` 每日运行（rq_data 23:00 更新之后）+ 周一 08:50 `--update-contracts` 换月。
+- 仓位变动通知：`scripts/notify_carver_au_change.py`（2026-08-23 新增），链接在 23:40 日度运行之后——对比最新两份 target json，目标手数变化或当日有模拟成交时发 Telegram，空仓不变不推送；`--force` 可强制推送当前状态（测试用）。
+
+## 组合策略 paper 运行器（paper_carver_lh，已下线）
+
+- 2026-08-10 建立、2026-08-11 下线：LH 生猪 Carver 双向 paper 被 cinco LH 日内 3 实例替换（用户决定，cinco R3 差异化 ensemble Sharpe/Calmar 双超 carver 基准）。
+- 配置已归档至 `configs/_archive/paper_carver_lh_20260811/`；cron（工作日 23:40 日度运行、周一 08:50 换月）已移除；历史 target 日志保留在 `logs/portfolio_carver_lh/`。
+
+## CTA 日内 paper 账户（paper_cinco_lh）
+
+- 2026-08-11 建立：cinco LH 生猪第 3 轮差异化 3 参数组，3 个独立实例各 1 手（日内策略铁律：mean_pnl 等权 = 独立实例各 1 手）。
+- 配置 `configs/paper_cinco_lh/cta_strategy_setting.json`（LH_CINCO_E1/E2/E3，CincoStrategy，`fixed_size=1`）；参数唯一来源 = `cta_developer/data/pipeline/cinco_lh888_wfo_r3/diverse/selection_result.json` 的 selected 字段。
+- 信号/执行分离：`signal_vt_symbol=LH888.DCE`（LH889 负价失真按铁律回退 888；日内 888/889 等价），执行合约为 rqdatac 主力（当前 LH2611.DCE，每日 08:45 roll_dominant_contracts.py 自动换月）。
+- 运行载体：无常驻进程，与 paper_ldt 同一惯例——每日 19:25 `run_daily_pnl_report.py` 日度回放生成 PnL 日报（`tasks/configs/daily_pnl_reporter.json` 已显式登记，`min_bars=200`：LH 无夜盘完整交易日仅 225 根 1m bar，全局默认 230 会误判数据不完整）。日内自执行，不入 23:50 目标仓位推送。
+- 挖掘/ensemble 报告：`tasks/results/20260810-cta_developer-cinco-lh-r3-diverse-ensemble.md`。

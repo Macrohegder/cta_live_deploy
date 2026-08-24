@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-08-10T20:13:13",
+  "source": "rqdatac futures.get_dominant(rank=1)",
+  "contracts": {
+    "LH888.DCE": {
+      "root": "LH",
+      "exchange": "DCE",
+      "continuous_code": "LH888",
+      "live_symbol": "LH2611",
+      "live_vt_symbol": "LH2611.DCE"
+    }
+  }
+}
