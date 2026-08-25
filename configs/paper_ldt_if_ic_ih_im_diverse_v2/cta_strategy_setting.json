@@ -10,7 +10,7 @@
       "exit_time_type": 1,
       "need_lock": 1,
       "fixed_size": 1,
-      "trade_limit": 30
+      "trade_limit": 10
     }
   },
   "IC_LDT_E2": {
@@ -24,7 +24,7 @@
       "exit_time_type": 1,
       "need_lock": 1,
       "fixed_size": 1,
-      "trade_limit": 30
+      "trade_limit": 10
     }
   },
   "IM_LDT_E1": {
@@ -38,7 +38,7 @@
       "exit_time_type": 1,
       "need_lock": 1,
       "fixed_size": 1,
-      "trade_limit": 30
+      "trade_limit": 10
     }
   },
   "IM_LDT_E2": {
@@ -52,7 +52,7 @@
       "exit_time_type": 1,
       "need_lock": 1,
       "fixed_size": 1,
-      "trade_limit": 30
+      "trade_limit": 10
     }
   }
 }
