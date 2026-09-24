@@ -1,0 +1,97 @@
+{
+  "IC_KAMA_E1": {
+    "class_name": "KamaAtrTrendStrategy",
+    "vt_symbol": "IC2610.CFFEX",
+    "setting": {
+      "kama_period": 5,
+      "kama_fast": 1,
+      "kama_slow": 30,
+      "atr_period": 8,
+      "atr_entry_mult": 2.0,
+      "atr_stop_mult": 2.0,
+      "atr_trail_mult": 4.5,
+      "daily_kama_period": 0,
+      "daily_kama_fast": 2,
+      "daily_kama_slow": 30,
+      "capital": 1000000,
+      "fixed_size": 1,
+      "signal_vt_symbol": "IC889.CFFEX"
+    }
+  },
+  "IC_KAMA_E2": {
+    "class_name": "KamaAtrTrendStrategy",
+    "vt_symbol": "IC2610.CFFEX",
+    "setting": {
+      "kama_period": 5,
+      "kama_fast": 1,
+      "kama_slow": 30,
+      "atr_period": 8,
+      "atr_entry_mult": 2.0,
+      "atr_stop_mult": 2.0,
+      "atr_trail_mult": 3.0,
+      "daily_kama_period": 0,
+      "daily_kama_fast": 2,
+      "daily_kama_slow": 30,
+      "capital": 1000000,
+      "fixed_size": 1,
+      "signal_vt_symbol": "IC889.CFFEX"
+    }
+  },
+  "IC_KAMA_E3": {
+    "class_name": "KamaAtrTrendStrategy",
+    "vt_symbol": "IC2610.CFFEX",
+    "setting": {
+      "kama_period": 5,
+      "kama_fast": 1,
+      "kama_slow": 18,
+      "atr_period": 8,
+      "atr_entry_mult": 2.0,
+      "atr_stop_mult": 2.0,
+      "atr_trail_mult": 4.5,
+      "daily_kama_period": 0,
+      "daily_kama_fast": 2,
+      "daily_kama_slow": 30,
+      "capital": 1000000,
+      "fixed_size": 1,
+      "signal_vt_symbol": "IC889.CFFEX"
+    }
+  },
+  "IC_KAMA_E4": {
+    "class_name": "KamaAtrTrendStrategy",
+    "vt_symbol": "IC2610.CFFEX",
+    "setting": {
+      "kama_period": 5,
+      "kama_fast": 1,
+      "kama_slow": 18,
+      "atr_period": 8,
+      "atr_entry_mult": 2.0,
+      "atr_stop_mult": 2.0,
+      "atr_trail_mult": 3.0,
+      "daily_kama_period": 0,
+      "daily_kama_fast": 2,
+      "daily_kama_slow": 30,
+      "capital": 1000000,
+      "fixed_size": 1,
+      "signal_vt_symbol": "IC889.CFFEX"
+    }
+  },
+  "IC_KAMA_E5": {
+    "class_name": "KamaAtrTrendStrategy",
+    "vt_symbol": "IC2610.CFFEX",
+    "setting": {
+      "kama_period": 5,
+      "kama_fast": 1,
+      "kama_slow": 18,
+      "atr_period": 14,
+      "atr_entry_mult": 1.5,
+      "atr_stop_mult": 3.0,
+      "atr_trail_mult": 4.5,
+      "daily_kama_period": 0,
+      "daily_kama_fast": 2,
+      "daily_kama_slow": 30,
+      "capital": 1000000,
+      "fixed_size": 1,
+      "signal_vt_symbol": "IC889.CFFEX"
+    }
+  }
+}
