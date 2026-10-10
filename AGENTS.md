@@ -97,10 +97,8 @@ cta_live_deploy/
 - 运行载体：无常驻进程，与 paper_ldt 同一惯例——每日 19:25 `run_daily_pnl_report.py` 日度回放生成 PnL 日报（`tasks/configs/daily_pnl_reporter.json` 已显式登记，`min_bars=200`：LH 无夜盘完整交易日仅 225 根 1m bar，全局默认 230 会误判数据不完整）。日内自执行，不入 23:50 目标仓位推送。
 - 挖掘/ensemble 报告：`tasks/results/20260810-cta_developer-cinco-lh-r3-diverse-ensemble.md`。
 
-## CTA 日内 paper 账户（paper_kama_ic）
+## CTA 日内 paper 账户（paper_kama_ic，已下线）
 
-- 2026-09-24 建立：KAMA+ATR 日内趋势（15min）IC 腿，5 个独立实例各 1 手等权（IC_KAMA_E1..E5，日内策略铁律同 cinco）；参数唯一来源 = 末窗口 ensemble_params（`cta_developer/data/pipeline/kama_atr_trend_ic889_wfo_if_ic_2020_e36t12/wfo/KamaAtrTrendStrategy_IC889_CFFEX/wfo_summary.json`）。
-- 信号/执行分离：`signal_vt_symbol=IC889.CFFEX`（= WFO 评估口径），执行合约 rqdatac 主力（建立时 IC2610，roll_dominant_contracts.py 自动换月）。策略日内 14:30 起强平、end_pos≡0，评估器信号/执行分离口径下执行合约价格不进入 PnL（往返腿收盘抵消），与 889 纯信号口径数学等价。
-- 运行载体：无常驻进程，日报器 `auto_discover: paper_*` 自动纳入（无需登记）；IC 全日 240 根 1m ≥ 默认 min_bars 230。
-- 历史序列：WFO OOS mean_pnl（~2026-04-29）+ 889 纯信号口径一次性回填（2026-05-06~09-23，回填配置 `cta_strategy_setting_backfill889.json`，仅历史回填用，非部署配置）+ 日报器前向续接；4 月窗内 A/B 与 WFO 序列 20/20 天逐分不差。
-- 部署报告：`tasks/results/20260924-portfolio_optimizer-kama-ic-paper-deploy.md`。
+- 2026-09-24 建立、2026-10-10 下线：KAMA+ATR 日内趋势（15min）IC 腿 5 实例（IC_KAMA_E1..E5 各 1 手等权），用户确认不再需要，随 IC/IH 跨月观察仓一并下线。
+- 配置已归档至 `configs/_archive/paper_kama_ic_20261010/`（含一次性 889 回填配置）；`strategies/kama_atr_trend_strategy.py` 同步副本已删除（源保留在 `cta_developer/cta/strategies/`）；日报器 auto_discover 不再拾取；ERC 引擎/对账/体检中的 kama_ic 腿同步移除。
+- 历史：部署报告 `tasks/results/20260924-portfolio_optimizer-kama-ic-paper-deploy.md`；候选评估 `tasks/results/2026-08-08-portfolio_optimizer-book-kama-ic-candidate.md`。
