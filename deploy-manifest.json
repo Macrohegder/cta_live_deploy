@@ -1,5 +1,33 @@
 {
   "accounts": {
+    "cross_session_ag_au_sn_live": {
+      "expected_volatility": null,
+      "portfolio_multiplier": 1.0,
+      "strategies": [
+        {
+          "allocation": 1.0,
+          "class_name": "CrossSessionLimitedDualThrustStrategy",
+          "fixed_size": 1,
+          "key": "AG_CSLDT",
+          "vt_symbol": "ag2702.SHFE"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "CrossSessionLimitedDualThrustStrategy",
+          "fixed_size": 1,
+          "key": "AU_CSLDT",
+          "vt_symbol": "au2702.SHFE"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "CrossSessionLimitedDualThrustStrategy",
+          "fixed_size": 1,
+          "key": "SN_CSLDT",
+          "vt_symbol": "sn2702.SHFE"
+        }
+      ],
+      "strategy_count": 3
+    },
     "luyl": {
       "strategies": [
         {
@@ -287,16 +315,18 @@
       "strategy_count": 23
     }
   },
-  "asset": "crypto",
+  "asset": "mixed",
   "checksums": {
+    "cross_session_ag_au_sn_live": "46effd277af66671",
     "luyl": "9a7f1f3b77304d4e",
     "nav": "9a7f1f3b77304d4e"
   },
-  "generated_at": "2026-05-14T01:59:44.243675+00:00",
+  "generated_at": "2026-12-28T02:43:46.246083+00:00",
   "sources": {
-    "cta_developer_commit": "fd6956d",
+    "cta_developer_commit": "23b6deb",
     "portfolio_optimizer_commit": "80ba3c2",
-    "tracker_commit": "479d36e"
+    "strategy_sha256": "91001033eb9a8533caeb6924e804d2fc231711716dfe6b4ab9c5af8f4cfeb0e3",
+    "tracker_commit": null
   },
   "version": "1.0.0"
 }
