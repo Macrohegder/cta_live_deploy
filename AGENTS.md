@@ -96,3 +96,10 @@ cta_live_deploy/
 - 信号/执行分离：`signal_vt_symbol=LH888.DCE`（LH889 负价失真按铁律回退 888；日内 888/889 等价），执行合约为 rqdatac 主力（当前 LH2611.DCE，每日 08:45 roll_dominant_contracts.py 自动换月）。
 - 运行载体：无常驻进程，与 paper_ldt 同一惯例——每日 19:25 `run_daily_pnl_report.py` 日度回放生成 PnL 日报（`tasks/configs/daily_pnl_reporter.json` 已显式登记，`min_bars=200`：LH 无夜盘完整交易日仅 225 根 1m bar，全局默认 230 会误判数据不完整）。日内自执行，不入 23:50 目标仓位推送。
 - 挖掘/ensemble 报告：`tasks/results/20260810-cta_developer-cinco-lh-r3-diverse-ensemble.md`。
+
+
+## CTA 跨时段日内 live 账户（cross_session_ag_au_sn_live）
+
+- 2026-12-28 部署（git 6765baf）：AG `full_all`（range_session=0、trade_session=0）k1/k2=0.5/1.5，AU `night_day`（2/1）0.3/0.9，SN `night_all`（2/0）0.6/0.7；三实例各 1 手，执行合约分别为 ag2702.SHFE、au2702.SHFE、sn2702.SHFE。
+- 配置 `configs/cross_session_ag_au_sn_live/cta_strategy_setting.json`，策略副本 `strategies/cross_session_limited_dual_thrust_strategy.py`；AG trail=0.5、cap=2、夜盘退出 02:20，AU trail=0.5、cap=2，SN trail=0.5、cap=4、夜盘退出 00:50。
+- 用户明确选择 AU 1 手，覆盖原组合优化 AU=0 的结论；自定义 AG/AU/SN 组合未重新做组合优化。AG 保留 full_all，与最新 WFO 的 AG night_all 参数分开。
