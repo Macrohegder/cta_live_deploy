@@ -74,7 +74,8 @@ def validate_vt_symbol(vt_symbol: str) -> bool:
     return len(parts) == 2 and all(parts)
 
 
-def validate_cta_config(config_path: Path, verbose: bool = True, strategies_dir: Optional[Path] = None) -> bool:
+def validate_cta_config(config_path: Path, verbose: bool = True, strategies_dir: Optional[Path] = None,
+                        skip_instances: Optional[set] = None) -> bool:
     # 如果从 cta_developer 等外部目录加载策略，需要把其项目根目录加入 sys.path
     # 以便策略文件中的 from cta.strategies.xxx 等 import 能正常解析
     if strategies_dir:
@@ -94,6 +95,11 @@ def validate_cta_config(config_path: Path, verbose: bool = True, strategies_dir:
     warn_count = 0
 
     for key, cfg in data.items():
+        if skip_instances and key in skip_instances:
+            if verbose:
+                print(f"\n[SKIP] {key} | 交易服务器既有外部实例，用户声明显式跳过校验")
+            warn_count += 1
+            continue
         class_name = cfg.get("class_name", "")
         setting = cfg.get("setting", {})
         vt_symbol = cfg.get("vt_symbol", "")
@@ -172,16 +178,19 @@ def main():
     parser.add_argument("--all", action="store_true", help="校验 configs/ 下所有账户")
     parser.add_argument("--strategies-dir", type=str, help="策略代码目录，默认 cta_live_deploy/strategies/")
     parser.add_argument("--quiet", action="store_true", help="静默模式")
+    parser.add_argument("--skip-instances", type=str, default="", help="逗号分隔的实例名，跳过校验（交易服务器既有外部策略）")
     args = parser.parse_args()
 
     verbose = not args.quiet
     strategies_dir = Path(args.strategies_dir) if args.strategies_dir else None
+    skip_instances = {name for name in args.skip_instances.split(",") if name}
     try:
         if args.all:
             ok = validate_all(ROOT / "configs", verbose=verbose, strategies_dir=strategies_dir)
             sys.exit(0 if ok else 1)
         elif args.config:
-            validate_cta_config(Path(args.config), verbose=verbose, strategies_dir=strategies_dir)
+            validate_cta_config(Path(args.config), verbose=verbose, strategies_dir=strategies_dir,
+                                skip_instances=skip_instances)
             sys.exit(0)
         else:
             parser.print_help()

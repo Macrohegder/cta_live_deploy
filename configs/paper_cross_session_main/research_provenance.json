@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "account": "paper_cross_session_main",
+  "generated_at": "2026-12-30T21:46:15.276234",
+  "mode": "assemble_deploy",
+  "setting": {
+    "path": "/root/quant/cta_live_deploy/configs/paper_cross_session_main/cta_strategy_setting.json",
+    "sha256": "2d27ad23e5834b9434e90eb562d95084425fb754c47f8223964cee4276353afe",
+    "size_bytes": 5956
+  },
+  "assemble_config": {
+    "path": "/root/quant/tasks/configs/cross_session_main_assemble_deploy_20261230.json",
+    "sha256": "2685ee97064c5db4a4a8375bac6708b3e3e921e2cdc57804e3f99913255d7c29",
+    "size_bytes": 7345
+  },
+  "instance_origins": {
+    "sn_CSLDT": {
+      "source": "wfo",
+      "symbol": "SN88.SHFE",
+      "wfo_summary": {
+        "path": "/root/quant/cta_developer/data/pipeline/cross_session_standalone_ag_au_lc_sn_sn88_wfo/wfo/CrossSessionLimitedDualThrustStrategy_SN88_SHFE/wfo_summary.json",
+        "sha256": "3ac841edb5bac19cdde10295219b8b7471d7d0cb047cb524524fb8b35d694ea9",
+        "size_bytes": 77150
+      },
+      "mode": "best_single",
+      "lots": 1
+    },
+    "sn_CSLDT2": {
+      "source": "full_sample",
+      "symbol": "SN88.SHFE",
+      "scenario_index": {
+        "path": "/root/quant/cta_developer/data/pipeline/cross_session_standalone_sn_fullsample_ga_20261225/full_sample/scenario_index.json",
+        "sha256": "42dfe31877b9df990f4dee73f418f58c25d791ba82fd2eee542c4817df68842c",
+        "size_bytes": 45085
+      },
+      "scenario": "night_all",
+      "config_signature": "d4988cffcbec9d6bd1a2b6063b3c9b995ddd3be3755448ef01a1448ae20cc7bc",
+      "evidence_level": "discovery_full_sample",
+      "lots": 1
+    },
+    "eb_CSLDT": {
+      "source": "full_sample",
+      "symbol": "EB88.DCE",
+      "scenario_index": {
+        "path": "/root/quant/cta_developer/data/pipeline/cross_session_standalone_eb_fullsample_ga_20261229/full_sample/scenario_index.json",
+        "sha256": "942cd41826858c03550a0a3a93948be2371059c09f5bd2d3ac58ad84b8f0cd9d",
+        "size_bytes": 45006
+      },
+      "scenario": "day_all",
+      "config_signature": "aaca51a791471dcd34a1bed9775101d2a35432c3f668f8740214df4bc7c79365",
+      "evidence_level": "discovery_full_sample",
+      "lots": 1
+    },
+    "IM_LDT_E1": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "IM_LDT_E2": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "IC_LDT_E1": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "IC_LDT_E2": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "RP_IC": {
+      "source": "static_manual",
+      "external_class": true
+    },
+    "RP_IF": {
+      "source": "static_manual",
+      "external_class": true
+    },
+    "RP_T": {
+      "source": "static_manual",
+      "external_class": true
+    },
+    "PT_LDT_E1": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "PT_LDT_E2": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "LC_LDT_E1": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "ag_CLDT": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "au_CSLDT": {
+      "source": "static_manual",
+      "external_class": false
+    }
+  },
+  "allow_full_sample": true,
+  "full_sample_confirmation": {
+    "confirmed_by": "user",
+    "confirmed_at": "2026-12-30T22:30:00+08:00",
+    "note": "用户2026-12-30明确标准：全样本GA能找到参数平原即可考虑实盘部署，允许全样本特批通道（结构化问题确认）。SN night_all与EB day_all为全样本GA最佳组，证据等级discovery_full_sample，SN另有过WFO实例。EB为yellow前向观察性质。"
+  },
+  "manual_lots": {
+    "SN88.SHFE": 2,
+    "EB88.DCE": 1
+  },
+  "lots_confirmation": {
+    "confirmed_by": "user",
+    "confirmed_at": "2026-12-30T22:30:00+08:00",
+    "note": "用户确认SN部署2个实例（WFO best_single组+全样本night_all最佳组各1手，合计2手），EB部署1手（day_all全样本最佳组）。"
+  },
+  "external_instances": [
+    "RP_IC",
+    "RP_IF",
+    "RP_T"
+  ],
+  "setting_change_requires_new_validation": true
+}
