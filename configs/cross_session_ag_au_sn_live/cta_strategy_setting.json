@@ -1,0 +1,50 @@
+{
+  "AG_CSLDT": {
+    "class_name": "CrossSessionLimitedDualThrustStrategy",
+    "vt_symbol": "ag2702.SHFE",
+    "setting": {
+      "k1": 0.5,
+      "k2": 1.5,
+      "fixed_size": 1,
+      "trailpercent": 0.5,
+      "range_cap": 2.0,
+      "need_lock": 0,
+      "range_session": 0,
+      "trade_session": 0,
+      "day_exit_hhmm": 1450,
+      "night_exit_hhmm": 220
+    }
+  },
+  "AU_CSLDT": {
+    "class_name": "CrossSessionLimitedDualThrustStrategy",
+    "vt_symbol": "au2702.SHFE",
+    "setting": {
+      "k1": 0.3,
+      "k2": 0.9,
+      "trailpercent": 0.5,
+      "range_cap": 2.0,
+      "need_lock": 0,
+      "fixed_size": 1,
+      "day_exit_hhmm": 1450,
+      "night_exit_hhmm": 220,
+      "range_session": 2,
+      "trade_session": 1
+    }
+  },
+  "SN_CSLDT": {
+    "class_name": "CrossSessionLimitedDualThrustStrategy",
+    "vt_symbol": "sn2702.SHFE",
+    "setting": {
+      "k1": 0.6,
+      "k2": 0.7,
+      "trailpercent": 0.5,
+      "range_cap": 4.0,
+      "need_lock": 0,
+      "fixed_size": 1,
+      "day_exit_hhmm": 1450,
+      "night_exit_hhmm": 50,
+      "range_session": 2,
+      "trade_session": 0
+    }
+  }
+}
