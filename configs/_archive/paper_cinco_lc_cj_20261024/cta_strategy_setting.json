@@ -1,0 +1,116 @@
+{
+  "LC_C_E1": {
+    "class_name": "CincoStrategy",
+    "vt_symbol": "LC2701.GFEX",
+    "setting": {
+      "bar_window": 30,
+      "boll_window": 60,
+      "boll_dev": 3.800000000000001,
+      "trailing_short": 1.5999999999999999,
+      "atr_window": 19,
+      "fixed_size": 1,
+      "direction": -1,
+      "trailing_long": 0.65,
+      "max_pos_size": 10,
+      "capital": 1000000,
+      "tick_filter": 0,
+      "risk_level": 0.008,
+      "signal_vt_symbol": "LC889.GFEX"
+    }
+  },
+  "CJ_C_E1": {
+    "class_name": "CincoStrategy",
+    "vt_symbol": "CJ2701.CZCE",
+    "setting": {
+      "bar_window": 10,
+      "boll_window": 40,
+      "boll_dev": 4.800000000000002,
+      "trailing_short": 1.4,
+      "atr_window": 9,
+      "fixed_size": 1,
+      "direction": -1,
+      "trailing_long": 0.65,
+      "max_pos_size": 10,
+      "capital": 1000000,
+      "tick_filter": 0,
+      "risk_level": 0.008,
+      "signal_vt_symbol": "CJ888.CZCE"
+    }
+  },
+  "CJ_C_E2": {
+    "class_name": "CincoStrategy",
+    "vt_symbol": "CJ2701.CZCE",
+    "setting": {
+      "bar_window": 10,
+      "boll_window": 40,
+      "boll_dev": 4.800000000000002,
+      "trailing_short": 1.4,
+      "atr_window": 14,
+      "fixed_size": 1,
+      "direction": -1,
+      "trailing_long": 0.65,
+      "max_pos_size": 10,
+      "capital": 1000000,
+      "tick_filter": 0,
+      "risk_level": 0.008,
+      "signal_vt_symbol": "CJ888.CZCE"
+    }
+  },
+  "CJ_C_E3": {
+    "class_name": "CincoStrategy",
+    "vt_symbol": "CJ2701.CZCE",
+    "setting": {
+      "bar_window": 10,
+      "boll_window": 40,
+      "boll_dev": 4.800000000000002,
+      "trailing_short": 1.4,
+      "atr_window": 19,
+      "fixed_size": 1,
+      "direction": -1,
+      "trailing_long": 0.65,
+      "max_pos_size": 10,
+      "capital": 1000000,
+      "tick_filter": 0,
+      "risk_level": 0.008,
+      "signal_vt_symbol": "CJ888.CZCE"
+    }
+  },
+  "CJ_C_E4": {
+    "class_name": "CincoStrategy",
+    "vt_symbol": "CJ2701.CZCE",
+    "setting": {
+      "bar_window": 10,
+      "boll_window": 40,
+      "boll_dev": 4.800000000000002,
+      "trailing_short": 1.5999999999999999,
+      "atr_window": 19,
+      "fixed_size": 1,
+      "direction": -1,
+      "trailing_long": 0.65,
+      "max_pos_size": 10,
+      "capital": 1000000,
+      "tick_filter": 0,
+      "risk_level": 0.008,
+      "signal_vt_symbol": "CJ888.CZCE"
+    }
+  },
+  "CJ_C_E5": {
+    "class_name": "CincoStrategy",
+    "vt_symbol": "CJ2701.CZCE",
+    "setting": {
+      "bar_window": 10,
+      "boll_window": 40,
+      "boll_dev": 4.800000000000002,
+      "trailing_short": 1.5999999999999999,
+      "atr_window": 9,
+      "fixed_size": 1,
+      "direction": -1,
+      "trailing_long": 0.65,
+      "max_pos_size": 10,
+      "capital": 1000000,
+      "tick_filter": 0,
+      "risk_level": 0.008,
+      "signal_vt_symbol": "CJ888.CZCE"
+    }
+  }
+}

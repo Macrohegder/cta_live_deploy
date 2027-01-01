@@ -1,0 +1,16 @@
+{
+  "_comment": "paper_cmd37_500w — cmd37 实盘跟踪账户。2026-10-31 起纳入商品/LDT/T 三资产 ERC，商品统一 ×1.13525089，仓位计算基准 567.625445 万；策略参数只读注入 portfolio_strategy 源配置，live 映射独立维护。",
+  "account": "paper_cmd37_500w",
+  "mode": "paper",
+  "strategy_config_path": "/root/quant/portfolio_strategy/configs/futures_carver_cmd37_dedup_aual888_cap10_500w_check.json",
+  "strategy_module_path": "/root/quant/portfolio_strategy",
+  "live_contracts_path": "configs/_archive/paper_cmd37_500w_20261202/live_contracts.json",
+  "log_dir": "logs/portfolio_cmd37_500w",
+  "warmup_trading_days": 326,
+  "stale_data_warn_days": 5,
+  "expected": {
+    "capital": 5676254.45,
+    "max_leverage": 5.0,
+    "long_flat": 1
+  }
+}

@@ -1,7 +1,7 @@
 {
   "IH_RSIMR_VOTE": {
     "class_name": "RsiMeanReversionEnsembleStrategy",
-    "vt_symbol": "IH2609.CFFEX",
+    "vt_symbol": "IH2611.CFFEX",
     "setting": {
       "ensemble_params": "[{\"rsi_buy_threshold\":20,\"rsi_sell_threshold\":100,\"rsi_exit_mean\":50},{\"rsi_buy_threshold\":30,\"rsi_sell_threshold\":100,\"rsi_exit_mean\":50},{\"rsi_buy_threshold\":20,\"rsi_sell_threshold\":100,\"rsi_exit_mean\":40},{\"rsi_buy_threshold\":40,\"rsi_sell_threshold\":100,\"rsi_exit_mean\":40},{\"rsi_buy_threshold\":40,\"rsi_sell_threshold\":100,\"rsi_exit_mean\":50}]",
       "ensemble_mode": "hard_vote_3",

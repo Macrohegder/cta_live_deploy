@@ -1,0 +1,16 @@
+{
+  "_comment": "paper_cmd37 — cmd37 簇内去重商品宽池 long/flat paper 账户（2026-10-20 建立，路线A：组合版+换月自动化；用户撤销 2026-08-10「多商品组合不做 paper 配置」决定，仅 cmd37 此一例）。策略参数唯一来源 = /root/quant/portfolio_strategy/configs/futures_carver_cmd37_dedup_aual888_cap10_paper.json（只读注入，禁止复制进本仓库）：AU/AL 888 缺陷修复口径 + cap10 单品种名义≤10%，888 口径复核报告 tasks/results/2026-10-20-portfolio_strategy-cmd37-888-rerun.md。资金 1000 万。信号层 889/888 连续合约，live 映射仅用于手数落地展示与移仓提醒。PAPER ONLY，无实盘下单路径。换月：周一 --update-contracts 自动重建映射，有持仓的品种触发 Telegram 移仓提醒（平旧开新+手数），见 run_portfolio_paper.py _notify_rolls。",
+  "account": "paper_cmd37",
+  "mode": "paper",
+  "strategy_config_path": "/root/quant/portfolio_strategy/configs/futures_carver_cmd37_dedup_aual888_cap10_paper.json",
+  "strategy_module_path": "/root/quant/portfolio_strategy",
+  "live_contracts_path": "configs/_archive/paper_cmd37_20261022/live_contracts.json",
+  "log_dir": "logs/portfolio_cmd37",
+  "warmup_trading_days": 326,
+  "stale_data_warn_days": 5,
+  "expected": {
+    "capital": 10000000,
+    "max_leverage": 5.0,
+    "long_flat": 1
+  }
+}

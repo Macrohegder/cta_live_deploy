@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-02T08:59:11",
+  "source": "rqdatac futures.get_dominant(rank=1)",
+  "failed_symbols": [],
+  "contracts": {
+    "LH888.DCE": {
+      "root": "LH",
+      "exchange": "DCE",
+      "continuous_code": "LH888",
+      "live_symbol": "LH2703",
+      "live_vt_symbol": "LH2703.DCE"
+    }
+  }
+}

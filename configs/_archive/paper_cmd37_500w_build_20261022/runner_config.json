@@ -1,0 +1,16 @@
+{
+  "_comment": "cmd37 500w 正式建仓一次性运行器（2026-10-22）：策略参数唯一来源 = portfolio_strategy/configs/futures_carver_cmd37_dedup_aual888_cap10_500w_check.json（500w 资金，其余与 paper_cmd37 一致）。live 映射复用 paper_cmd37 维护的 live_contracts.json。用于从空仓生成建仓清单，不维护账本。",
+  "account": "cmd37_500w_build",
+  "mode": "paper",
+  "strategy_config_path": "/root/quant/portfolio_strategy/configs/futures_carver_cmd37_dedup_aual888_cap10_500w_check.json",
+  "strategy_module_path": "/root/quant/portfolio_strategy",
+  "live_contracts_path": "configs/_archive/paper_cmd37_20261022/live_contracts.json",
+  "log_dir": "logs/portfolio_cmd37_500w_build",
+  "warmup_trading_days": 326,
+  "stale_data_warn_days": 5,
+  "expected": {
+    "capital": 5000000,
+    "max_leverage": 5.0,
+    "long_flat": 1
+  }
+}

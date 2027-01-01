@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-validate_portfolio_settings.py — paper_cmd42_lf 组合策略 paper 配置最小校验器
+validate_portfolio_settings.py — 组合策略 paper 配置最小校验器
 
 独立于现有 validate_settings.py（后者面向 CTA 单策略 cta_strategy_setting.json）。
 
 用法：
-    python3 scripts/validate_portfolio_settings.py configs/paper_cmd42_lf/runner_config.json
+    python3 scripts/validate_portfolio_settings.py <runner_config.json>
 
 任一 FAIL 则 exit 1；WARN 不阻断。
 """
@@ -25,15 +25,18 @@ REQUIRED_RUNNER_KEYS = [
 STRATEGY_PARAM_KEYS = [
     "fast_windows", "slow_windows", "scalars", "vol_window", "fdm", "idm",
     "vol_target", "forecast_cap", "long_flat", "max_leverage",
-    "max_lots_per_symbol", "capital", "carry_weight", "carry_scalar",
-    "carry_symbols", "carry_dir", "rule_fdm",
+    "max_lots_per_symbol", "max_weight_per_symbol", "capital", "carry_weight",
+    "carry_scalar", "carry_symbols", "carry_dir", "rule_fdm",
+    "long_symbols", "short_symbols", "leverage", "weighting",
+    "ivol_min_obs", "ivol_vol_clip", "symbol_start_dates", "trade_start",
+    "equity_ledger_csv", "annual_days",
 ]
 
 # 默认护栏来自首个部署 paper_cmd42_lf；其他账户可在 runner_config 用 "expected" 键覆盖：
 # capital/max_leverage/long_flat 为硬性风控口径，idm 随品种池重算（只校验为正数，不锁定具体值）
 EXPECTED_DEFAULT = {"capital": 10_000_000, "max_leverage": 5.0, "long_flat": 1}
 
-CONTINUOUS_RE = re.compile(r"^[A-Z]{1,2}88[89]\.(SHFE|DCE|CZCE|INE)$")
+CONTINUOUS_RE = re.compile(r"^[A-Z]{1,2}88[89]\.(SHFE|DCE|CZCE|INE|GFEX)$")
 LIVE_SYMBOL_RE = re.compile(r"^[A-Z]{1,2}\d{3,4}$")
 
 results: list = []  # (level, msg)

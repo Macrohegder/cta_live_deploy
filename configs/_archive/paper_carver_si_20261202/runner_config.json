@@ -1,0 +1,16 @@
+{
+  "_comment": "paper_carver_si — 工业硅单品种 Carver 双向 paper。2026-10-31 起商品统一 ×1.13525089，仓位计算基准 113.525089 万；策略参数只读注入 portfolio_strategy 源配置。",
+  "account": "paper_carver_si",
+  "mode": "paper",
+  "strategy_config_path": "/root/quant/portfolio_strategy/configs/futures_carver_si889_paper.json",
+  "strategy_module_path": "/root/quant/portfolio_strategy",
+  "live_contracts_path": "configs/_archive/paper_carver_si_20261202/live_contracts.json",
+  "log_dir": "logs/portfolio_carver_si",
+  "warmup_trading_days": 326,
+  "stale_data_warn_days": 5,
+  "expected": {
+    "capital": 1135250.89,
+    "max_leverage": 3.0,
+    "long_flat": 0
+  }
+}

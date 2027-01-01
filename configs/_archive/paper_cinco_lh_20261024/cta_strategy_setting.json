@@ -1,7 +1,7 @@
 {
   "LH_CINCO_E1": {
     "class_name": "CincoStrategy",
-    "vt_symbol": "LH2611.DCE",
+    "vt_symbol": "LH2701.DCE",
     "setting": {
       "bar_window": 20,
       "capital": 1000000,
@@ -19,7 +19,7 @@
   },
   "LH_CINCO_E2": {
     "class_name": "CincoStrategy",
-    "vt_symbol": "LH2611.DCE",
+    "vt_symbol": "LH2701.DCE",
     "setting": {
       "bar_window": 20,
       "capital": 1000000,
@@ -37,7 +37,7 @@
   },
   "LH_CINCO_E3": {
     "class_name": "CincoStrategy",
-    "vt_symbol": "LH2611.DCE",
+    "vt_symbol": "LH2701.DCE",
     "setting": {
       "bar_window": 10,
       "capital": 1000000,

@@ -4,7 +4,7 @@
   "mode": "paper",
   "strategy_config_path": "/root/quant/portfolio_strategy/configs/futures_carver_lh888.json",
   "strategy_module_path": "/root/quant/portfolio_strategy",
-  "live_contracts_path": "configs/paper_carver_lh/live_contracts.json",
+  "live_contracts_path": "configs/_archive/paper_carver_lh_20260811/live_contracts.json",
   "log_dir": "logs/portfolio_carver_lh",
   "warmup_trading_days": 326,
   "stale_data_warn_days": 5,

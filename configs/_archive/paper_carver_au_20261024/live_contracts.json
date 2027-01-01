@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-10-19T08:50:10",
+  "source": "rqdatac futures.get_dominant(rank=1)",
+  "contracts": {
+    "AU888.SHFE": {
+      "root": "AU",
+      "exchange": "SHFE",
+      "continuous_code": "AU888",
+      "live_symbol": "AU2612",
+      "live_vt_symbol": "AU2612.SHFE"
+    }
+  }
+}

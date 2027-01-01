@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-02T08:58:09",
+  "source": "rqdatac futures.get_dominant(rank=1)",
+  "failed_symbols": [],
+  "contracts": {
+    "SI889.GFEX": {
+      "root": "SI",
+      "exchange": "GFEX",
+      "continuous_code": "SI889",
+      "live_symbol": "SI2701",
+      "live_vt_symbol": "SI2701.GFEX"
+    }
+  }
+}

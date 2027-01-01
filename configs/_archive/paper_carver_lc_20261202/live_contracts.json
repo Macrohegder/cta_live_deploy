@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-02T08:56:09",
+  "source": "rqdatac futures.get_dominant(rank=1)",
+  "failed_symbols": [],
+  "contracts": {
+    "LC889.GFEX": {
+      "root": "LC",
+      "exchange": "GFEX",
+      "continuous_code": "LC889",
+      "live_symbol": "LC2701",
+      "live_vt_symbol": "LC2701.GFEX"
+    }
+  }
+}
