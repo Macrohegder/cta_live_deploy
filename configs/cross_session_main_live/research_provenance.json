@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "account": "cross_session_main_live",
+  "generated_at": "2027-01-01T12:22:46.690752",
+  "mode": "assemble_deploy",
+  "setting": {
+    "path": "/root/quant/cta_live_deploy/configs/cross_session_main_live/cta_strategy_setting.json",
+    "sha256": "f07fb980a719fe5e429dea6779591a4ff77283549d522c52d77ec53aaceb97d8",
+    "size_bytes": 5971
+  },
+  "assemble_config": {
+    "path": "/root/quant/tasks/configs/cross_session_main_live_assemble_20270101.json",
+    "sha256": "28e9354b2d6869f271f9ada35ee66fc95b4629944027943946897c83e3873402",
+    "size_bytes": 7148
+  },
+  "strategy_source": {
+    "path": "/root/quant/cta_live_deploy/strategies/cross_session_limited_dual_thrust_strategy.py",
+    "sha256": "dc11c12f0a67eb682b5265f1a9c331dcff0e6748694610a6c4c8e2d2b369a564",
+    "size_bytes": 11864
+  },
+  "instance_origins": {
+    "sn_CSLDT": {
+      "source": "wfo",
+      "symbol": "SN88.SHFE",
+      "mode": "best_single",
+      "wfo_summary": {
+        "path": "/root/quant/cta_developer/data/pipeline/cross_session_standalone_ag_au_lc_sn_sn88_wfo/wfo/CrossSessionLimitedDualThrustStrategy_SN88_SHFE/wfo_summary.json",
+        "sha256": "3ac841edb5bac19cdde10295219b8b7471d7d0cb047cb524524fb8b35d694ea9",
+        "size_bytes": 77150
+      },
+      "config_signature": null,
+      "content_sha256": null,
+      "integrity_status": "legacy_unsigned",
+      "research_manifest": null,
+      "evidence_level": "reused_wfo_oos",
+      "manifest_status": "legacy_missing",
+      "cache_status": "not_recorded",
+      "selection_basis": null,
+      "manifest_mode": null,
+      "mode_override": false,
+      "allow_oos_mode_selection": false,
+      "lots": 1
+    },
+    "sn_CSLDT2": {
+      "source": "full_sample",
+      "symbol": "SN88.SHFE",
+      "mode": "best_single",
+      "scenario_index": {
+        "path": "/root/quant/cta_developer/data/pipeline/cross_session_standalone_sn_fullsample_ga_20261225/full_sample/scenario_index.json",
+        "sha256": "42dfe31877b9df990f4dee73f418f58c25d791ba82fd2eee542c4817df68842c",
+        "size_bytes": 45085
+      },
+      "scenario_summary": {
+        "path": "/root/quant/cta_developer/data/pipeline/cross_session_standalone_sn_fullsample_ga_20261225/full_sample/night_all/scenario_summary.json",
+        "sha256": "7da49724e7ac91a46128c4f9909a32556d3e5adb7ef3de72b7b7612c86024c72",
+        "size_bytes": 4789
+      },
+      "research_manifest": null,
+      "manifest_status": "legacy_missing",
+      "scenario": "night_all",
+      "config_signature": "d4988cffcbec9d6bd1a2b6063b3c9b995ddd3be3755448ef01a1448ae20cc7bc",
+      "evidence_level": "discovery_full_sample",
+      "optimization_method": "vnpy_native_ga",
+      "audit_passed": true,
+      "rating": "green",
+      "plateau_score": 0.4304,
+      "overfit_risk": "low",
+      "lots": 1
+    },
+    "eb_CSLDT": {
+      "source": "full_sample",
+      "symbol": "EB88.DCE",
+      "mode": "best_single",
+      "scenario_index": {
+        "path": "/root/quant/cta_developer/data/pipeline/cross_session_standalone_eb_day_all_live_revalidate_20270101/full_sample/scenario_index.json",
+        "sha256": "f72198fba99bc56b94a596733c3a5e4962d1dd9a6472d6979b0cb9a649225a07",
+        "size_bytes": 5108
+      },
+      "scenario_summary": {
+        "path": "/root/quant/cta_developer/data/pipeline/cross_session_standalone_eb_day_all_live_revalidate_20270101/full_sample/day_all/scenario_summary.json",
+        "sha256": "c4ebf50be9029d4916786624e8d9526c710329bb0e0da4e3bca42acbba3043fc",
+        "size_bytes": 4880
+      },
+      "research_manifest": {
+        "path": "/root/quant/cta_developer/data/pipeline/cross_session_standalone_eb_day_all_live_revalidate_20270101/research_manifest.json",
+        "sha256": "2292935bcfb08b9a9a5c419498adabb6e67f0bfd13a66b0f48d5560f679546bc",
+        "size_bytes": 9642,
+        "pipeline_id": "cross_session_standalone_eb_day_all_live_revalidate_20270101",
+        "evidence_level": "discovery_full_sample"
+      },
+      "manifest_status": "bound",
+      "scenario": "day_all",
+      "config_signature": "bc9a04ae3eb476a320e2b6a7bcdb962c03ea1c53c2fd078513400bb3f2c46c13",
+      "evidence_level": "discovery_full_sample",
+      "optimization_method": "vnpy_native_ga",
+      "audit_passed": true,
+      "rating": "yellow",
+      "plateau_score": 0.3786,
+      "overfit_risk": "low",
+      "lots": 1
+    },
+    "IM_LDT_E1": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "IM_LDT_E2": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "IC_LDT_E1": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "IC_LDT_E2": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "RP_IC": {
+      "source": "static_manual",
+      "external_class": true
+    },
+    "RP_IF": {
+      "source": "static_manual",
+      "external_class": true
+    },
+    "RP_T": {
+      "source": "static_manual",
+      "external_class": true
+    },
+    "PT_LDT_E1": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "PT_LDT_E2": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "LC_LDT_E1": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "ag_CLDT": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "au_CSLDT": {
+      "source": "static_manual",
+      "external_class": false
+    }
+  },
+  "allow_full_sample": true,
+  "full_sample_confirmation": {
+    "confirmed_by": "user",
+    "confirmed_at": "2027-01-01T12:08:12+08:00",
+    "note": "用户确认统一主账户继续保留SN/EB discovery_full_sample证据及全样本特批标记，不升级为WFO/OOS。SN night_all与EB day_all均按既有来源组装，EB使用20270101当前源码重验清单。"
+  },
+  "manual_lots": {
+    "SN88.SHFE": 2,
+    "EB88.DCE": 1
+  },
+  "lots_confirmation": {
+    "confirmed_by": "user",
+    "confirmed_at": "2027-01-01T12:08:12+08:00",
+    "note": "用户确认去重后15实例：AG/AU/EB各1手，SN两组不同参数各1手合计2手；T目标30手、IC/IM四个LDT实例及其他实例和手数不变。审核后允许推送并归档旧配置。"
+  },
+  "external_instances": [
+    "RP_IC",
+    "RP_IF",
+    "RP_T"
+  ],
+  "deploy_warnings": [
+    "sn_CSLDT: 外部 WFO 无 content_sha256，按 reused_wfo_oos 留痕复用",
+    "sn_CSLDT: 来源缺少 research_manifest.json，已记录原始产物哈希",
+    "sn_CSLDT2: 来源缺少 research_manifest.json，已记录原始产物哈希"
+  ],
+  "setting_change_requires_new_validation": true
+}

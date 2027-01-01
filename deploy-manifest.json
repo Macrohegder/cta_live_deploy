@@ -1,6 +1,6 @@
 {
   "accounts": {
-    "cross_session_ag_au_sn_live": {
+    "cross_session_main_live": {
       "expected_volatility": null,
       "portfolio_multiplier": 1.0,
       "strategies": [
@@ -8,32 +8,109 @@
           "allocation": 1.0,
           "class_name": "CrossSessionLimitedDualThrustStrategy",
           "fixed_size": 1,
-          "key": "AG_CSLDT",
-          "vt_symbol": "ag2702.SHFE"
-        },
-        {
-          "allocation": 1.0,
-          "class_name": "CrossSessionLimitedDualThrustStrategy",
-          "fixed_size": 1,
-          "key": "AU_CSLDT",
-          "vt_symbol": "au2702.SHFE"
-        },
-        {
-          "allocation": 1.0,
-          "class_name": "CrossSessionLimitedDualThrustStrategy",
-          "fixed_size": 1,
-          "key": "SN_CSLDT",
+          "key": "sn_CSLDT",
           "vt_symbol": "sn2702.SHFE"
         },
         {
           "allocation": 1.0,
           "class_name": "CrossSessionLimitedDualThrustStrategy",
           "fixed_size": 1,
-          "key": "EB_CSLDT",
+          "key": "sn_CSLDT2",
+          "vt_symbol": "sn2702.SHFE"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "CrossSessionLimitedDualThrustStrategy",
+          "fixed_size": 1,
+          "key": "eb_CSLDT",
           "vt_symbol": "eb2702.DCE"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "LimitedDualThrustStrategy",
+          "fixed_size": 1,
+          "key": "IM_LDT_E1",
+          "vt_symbol": "IM2701.CFFEX"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "LimitedDualThrustStrategy",
+          "fixed_size": 1,
+          "key": "IM_LDT_E2",
+          "vt_symbol": "IM2701.CFFEX"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "LimitedDualThrustStrategy",
+          "fixed_size": 1,
+          "key": "IC_LDT_E1",
+          "vt_symbol": "IC2701.CFFEX"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "LimitedDualThrustStrategy",
+          "fixed_size": 1,
+          "key": "IC_LDT_E2",
+          "vt_symbol": "IC2701.CFFEX"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "SimpleTargetPositionStrategy",
+          "fixed_size": 0,
+          "key": "RP_IC",
+          "vt_symbol": "IC2701.CFFEX"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "SimpleTargetPositionStrategy",
+          "fixed_size": 0,
+          "key": "RP_IF",
+          "vt_symbol": "IF2701.CFFEX"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "SimpleTargetPositionStrategy",
+          "fixed_size": 30,
+          "key": "RP_T",
+          "vt_symbol": "T2703.CFFEX"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "LimitedDualThrustStrategy",
+          "fixed_size": 1,
+          "key": "PT_LDT_E1",
+          "vt_symbol": "pt2702.GFEX"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "LimitedDualThrustStrategy",
+          "fixed_size": 1,
+          "key": "PT_LDT_E2",
+          "vt_symbol": "pt2702.GFEX"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "LimitedDualThrustStrategy",
+          "fixed_size": 2,
+          "key": "LC_LDT_E1",
+          "vt_symbol": "lc2705.GFEX"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "CrossSessionLimitedDualThrustStrategy",
+          "fixed_size": 1,
+          "key": "ag_CLDT",
+          "vt_symbol": "ag2702.SHFE"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "CrossSessionLimitedDualThrustStrategy",
+          "fixed_size": 1,
+          "key": "au_CSLDT",
+          "vt_symbol": "au2702.SHFE"
         }
       ],
-      "strategy_count": 4
+      "strategy_count": 15
     },
     "luyl": {
       "strategies": [
@@ -324,11 +401,11 @@
   },
   "asset": "mixed",
   "checksums": {
-    "cross_session_ag_au_sn_live": "473fd2c1af4e9841",
+    "cross_session_main_live": "907ea8125a8cdb23",
     "luyl": "9a7f1f3b77304d4e",
     "nav": "9a7f1f3b77304d4e"
   },
-  "generated_at": "2027-01-01T03:44:28.010363+00:00",
+  "generated_at": "2027-01-01T04:10:54.272528+00:00",
   "sources": {
     "cta_developer_commit": "23b6deb",
     "portfolio_optimizer_commit": "80ba3c2",
