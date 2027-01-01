@@ -1,5 +1,33 @@
 {
   "accounts": {
+    "cinco_lh_live": {
+      "expected_volatility": null,
+      "portfolio_multiplier": 1.0,
+      "strategies": [
+        {
+          "allocation": 1.0,
+          "class_name": "CincoStrategy",
+          "fixed_size": 1,
+          "key": "LH_CINCO_E1",
+          "vt_symbol": "LH2703.DCE"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "CincoStrategy",
+          "fixed_size": 1,
+          "key": "LH_CINCO_E2",
+          "vt_symbol": "LH2703.DCE"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "CincoStrategy",
+          "fixed_size": 1,
+          "key": "LH_CINCO_E3",
+          "vt_symbol": "LH2703.DCE"
+        }
+      ],
+      "strategy_count": 3
+    },
     "cross_session_main_live": {
       "expected_volatility": null,
       "portfolio_multiplier": 1.0,
@@ -401,11 +429,12 @@
   },
   "asset": "mixed",
   "checksums": {
+    "cinco_lh_live": "79bd3bc16583c81a",
     "cross_session_main_live": "9be9f559cf532fe9",
     "luyl": "9a7f1f3b77304d4e",
     "nav": "9a7f1f3b77304d4e"
   },
-  "generated_at": "2027-01-01T09:02:31.531532+00:00",
+  "generated_at": "2027-01-01T09:21:58.535889+00:00",
   "sources": {
     "cta_developer_commit": "23b6deb",
     "portfolio_optimizer_commit": "80ba3c2",

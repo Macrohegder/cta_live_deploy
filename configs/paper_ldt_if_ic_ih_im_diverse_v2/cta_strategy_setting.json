@@ -1,7 +1,7 @@
 {
   "IC_LDT_E1": {
     "class_name": "LimitedDualThrustStrategy",
-    "vt_symbol": "IC2611.CFFEX",
+    "vt_symbol": "IC2701.CFFEX",
     "setting": {
       "k1": 0.4,
       "k2": 1.4,
@@ -15,14 +15,14 @@
       "daily_loss_limit": 0,
       "range_trigger_pct": 0,
       "bar_window": 1,
-      "short_tp_dd_pct": 3.0,
+      "short_tp_dd_pct": 0.0,
       "short_tp_hhmm": 1400,
       "short_tp_ban_reentry": 1
     }
   },
   "IC_LDT_E2": {
     "class_name": "LimitedDualThrustStrategy",
-    "vt_symbol": "IC2611.CFFEX",
+    "vt_symbol": "IC2701.CFFEX",
     "setting": {
       "k1": 1.0,
       "k2": 0.8,
@@ -43,7 +43,7 @@
   },
   "IM_LDT_E1": {
     "class_name": "LimitedDualThrustStrategy",
-    "vt_symbol": "IM2611.CFFEX",
+    "vt_symbol": "IM2701.CFFEX",
     "setting": {
       "k1": 0.1,
       "k2": 1.0,
@@ -57,14 +57,14 @@
       "daily_loss_limit": 0,
       "range_trigger_pct": 0,
       "bar_window": 1,
-      "short_tp_dd_pct": 3.0,
+      "short_tp_dd_pct": 0.0,
       "short_tp_hhmm": 1400,
       "short_tp_ban_reentry": 1
     }
   },
   "IM_LDT_E2": {
     "class_name": "LimitedDualThrustStrategy",
-    "vt_symbol": "IM2611.CFFEX",
+    "vt_symbol": "IM2701.CFFEX",
     "setting": {
       "k1": 0.4,
       "k2": 1.0,
@@ -78,7 +78,7 @@
       "daily_loss_limit": 0,
       "range_trigger_pct": 0,
       "bar_window": 1,
-      "short_tp_dd_pct": 3.0,
+      "short_tp_dd_pct": 0.0,
       "short_tp_hhmm": 1400,
       "short_tp_ban_reentry": 1
     }

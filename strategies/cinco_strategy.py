@@ -26,6 +26,7 @@ class CincoStrategy(CtaTemplate):
     tick_filter = 0
     max_pos_size = 10  # 最大开仓手数（动态计算时使用）
     fixed_size = 0     # 固定手数（>0时优先使用，0表示使用动态计算）
+    direction = 0      # 入场方向过滤：0=双向, 1=仅做多, -1=仅做空（默认0，行为与历史版本一致）
 
     boll_up = 0.0
     boll_down = 0.0
@@ -48,7 +49,8 @@ class CincoStrategy(CtaTemplate):
         "risk_level",
         "tick_filter",
         "max_pos_size",
-        "fixed_size"    # 固定手数参数
+        "fixed_size",    # 固定手数参数
+        "direction"      # 入场方向过滤
     ]
 
     # ==== 参数分类 ==========
@@ -68,6 +70,8 @@ class CincoStrategy(CtaTemplate):
         "trailing_short",
 
         "atr_window",
+
+        "direction",
 
     ]
 
@@ -121,6 +125,9 @@ class CincoStrategy(CtaTemplate):
             self.write_log(f"[固定手数模式] 固定手数: {self.fixed_size}, 布林带窗口: {self.boll_window}, 布林带偏差: {self.boll_dev}")
         else:
             self.write_log(f"[动态计算模式] 最大开仓手数: {self.max_pos_size}, 风险系数: {self.risk_level}, 布林带窗口: {self.boll_window}, 布林带偏差: {self.boll_dev}")
+
+        if self.direction != 0:
+            self.write_log(f"[方向过滤] direction={self.direction}（{'仅做多' if self.direction > 0 else '仅做空'}）")
 
     def on_init(self):
         """
@@ -200,11 +207,13 @@ class CincoStrategy(CtaTemplate):
             self.long_stop = 0
             self.short_stop = 0
 
-            self.write_log(f"无持仓状态 - 设置多头条件单: 价格={self.boll_up:.4f}, 数量={self.trading_size}")
-            self.buy(self.boll_up, self.trading_size, stop=True, net=True)
-            
-            self.write_log(f"无持仓状态 - 设置空头条件单: 价格={self.boll_down:.4f}, 数量={self.trading_size}")
-            self.short(self.boll_down, self.trading_size, stop=True, net=True)
+            if self.direction >= 0:
+                self.write_log(f"无持仓状态 - 设置多头条件单: 价格={self.boll_up:.4f}, 数量={self.trading_size}")
+                self.buy(self.boll_up, self.trading_size, stop=True, net=True)
+
+            if self.direction <= 0:
+                self.write_log(f"无持仓状态 - 设置空头条件单: 价格={self.boll_down:.4f}, 数量={self.trading_size}")
+                self.short(self.boll_down, self.trading_size, stop=True, net=True)
         
         elif self.pos > 0:
             self.intra_trade_high = max(self.intra_trade_high, bar.high_price)
