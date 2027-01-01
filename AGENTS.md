@@ -107,5 +107,6 @@ cta_live_deploy/
 ## CTA 跨时段日内 live 账户（cross_session_ag_au_sn_live）
 
 - 2026-12-28 部署（git 6765baf）：AG `full_all`（range_session=0、trade_session=0）k1/k2=0.5/1.5，AU `night_day`（2/1）0.3/0.9，SN `night_all`（2/0）0.6/0.7；三实例各 1 手，执行合约分别为 ag2702.SHFE、au2702.SHFE、sn2702.SHFE。
-- 配置 `configs/cross_session_ag_au_sn_live/cta_strategy_setting.json`，策略副本 `strategies/cross_session_limited_dual_thrust_strategy.py`；AG trail=0.5、cap=2、夜盘退出 02:20，AU trail=0.5、cap=2，SN trail=0.5、cap=4、夜盘退出 00:50。
-- 用户明确选择 AU 1 手，覆盖原组合优化 AU=0 的结论；自定义 AG/AU/SN 组合未重新做组合优化。AG 保留 full_all，与最新 WFO 的 AG night_all 参数分开。
+- 2027-01-01 新增 EB `day_all`（range_session=1、trade_session=0）：k1/k2=0.7/1.8、trail=1.75、cap=2、固定 1 手，执行合约 eb2702.DCE、信号 EB88.DCE。当前源码全样本原生 GA 复验 1952 笔、Sharpe 0.7918、yellow，审计及 `deployable` 通过；证据仍为 `discovery_full_sample`，用户明确接受 yellow 及 2024/2025 年亏损并特批部署。来源清单 `cta_developer/data/pipeline/cross_session_standalone_eb_day_all_live_revalidate_20270101/research_manifest.json`。
+- 配置 `configs/cross_session_ag_au_sn_live/cta_strategy_setting.json`，策略副本 `strategies/cross_session_limited_dual_thrust_strategy.py`；AG/AU/SN/EB 四实例各 1 手。AG trail=0.5、cap=2、夜盘退出 02:20，AU trail=0.5、cap=2，SN trail=0.5、cap=4、夜盘退出 00:50，EB 夜盘退出 22:50。
+- 用户明确选择 AU 1 手，覆盖原组合优化 AU=0 的结论；自定义 AG/AU/SN 组合未重新做组合优化。AG 保留 full_all，与最新 WFO 的 AG night_all 参数分开。EB 由用户确认手数并走全样本特批组装通道，未重新做组合优化。

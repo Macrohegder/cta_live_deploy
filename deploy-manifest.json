@@ -24,9 +24,16 @@
           "fixed_size": 1,
           "key": "SN_CSLDT",
           "vt_symbol": "sn2702.SHFE"
+        },
+        {
+          "allocation": 1.0,
+          "class_name": "CrossSessionLimitedDualThrustStrategy",
+          "fixed_size": 1,
+          "key": "EB_CSLDT",
+          "vt_symbol": "eb2702.DCE"
         }
       ],
-      "strategy_count": 3
+      "strategy_count": 4
     },
     "luyl": {
       "strategies": [
@@ -317,15 +324,15 @@
   },
   "asset": "mixed",
   "checksums": {
-    "cross_session_ag_au_sn_live": "46effd277af66671",
+    "cross_session_ag_au_sn_live": "473fd2c1af4e9841",
     "luyl": "9a7f1f3b77304d4e",
     "nav": "9a7f1f3b77304d4e"
   },
-  "generated_at": "2026-12-28T02:43:46.246083+00:00",
+  "generated_at": "2027-01-01T03:44:28.010363+00:00",
   "sources": {
     "cta_developer_commit": "23b6deb",
     "portfolio_optimizer_commit": "80ba3c2",
-    "strategy_sha256": "91001033eb9a8533caeb6924e804d2fc231711716dfe6b4ab9c5af8f4cfeb0e3",
+    "strategy_sha256": "dc11c12f0a67eb682b5265f1a9c331dcff0e6748694610a6c4c8e2d2b369a564",
     "tracker_commit": null
   },
   "version": "1.0.0"

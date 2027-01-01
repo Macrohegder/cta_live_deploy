@@ -1,4 +1,21 @@
 {
+  "EB_CSLDT": {
+    "class_name": "CrossSessionLimitedDualThrustStrategy",
+    "vt_symbol": "eb2702.DCE",
+    "setting": {
+      "k1": 0.7,
+      "k2": 1.8000000000000005,
+      "trailpercent": 1.75,
+      "range_cap": 2.0,
+      "need_lock": 0,
+      "fixed_size": 1,
+      "day_exit_hhmm": 1450,
+      "night_exit_hhmm": 2250,
+      "range_session": 1,
+      "trade_session": 0,
+      "signal_vt_symbol": "EB88.DCE"
+    }
+  },
   "AG_CSLDT": {
     "class_name": "CrossSessionLimitedDualThrustStrategy",
     "vt_symbol": "ag2702.SHFE",
@@ -21,14 +38,14 @@
     "setting": {
       "k1": 0.3,
       "k2": 0.9,
+      "fixed_size": 1,
       "trailpercent": 0.5,
       "range_cap": 2.0,
       "need_lock": 0,
-      "fixed_size": 1,
-      "day_exit_hhmm": 1450,
-      "night_exit_hhmm": 220,
       "range_session": 2,
-      "trade_session": 1
+      "trade_session": 1,
+      "day_exit_hhmm": 1450,
+      "night_exit_hhmm": 220
     }
   },
   "SN_CSLDT": {
@@ -41,10 +58,10 @@
       "range_cap": 4.0,
       "need_lock": 0,
       "fixed_size": 1,
-      "day_exit_hhmm": 1450,
-      "night_exit_hhmm": 50,
       "range_session": 2,
-      "trade_session": 0
+      "trade_session": 0,
+      "day_exit_hhmm": 1450,
+      "night_exit_hhmm": 50
     }
   }
 }

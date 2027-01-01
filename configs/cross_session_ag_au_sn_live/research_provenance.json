@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "account": "cross_session_ag_au_sn_live",
+  "generated_at": "2027-01-01T11:58:35.769886",
+  "mode": "assemble_deploy",
+  "setting": {
+    "path": "/root/quant/cta_live_deploy/configs/cross_session_ag_au_sn_live/cta_strategy_setting.json",
+    "sha256": "48fcacdfd2c25689b1878d4fa14eda2f2dd4f106b5aaaeca6cd20225f5df1071",
+    "size_bytes": 1555
+  },
+  "assemble_config": {
+    "path": "/root/quant/tasks/configs/cross_session_ag_au_sn_live_assemble_20270101.json",
+    "sha256": "2ded44d37aa494544186bdcce73934322e915546dc78d22adc0f958ce26a55ed",
+    "size_bytes": 4302
+  },
+  "strategy_source": {
+    "path": "/root/quant/cta_live_deploy/strategies/cross_session_limited_dual_thrust_strategy.py",
+    "sha256": "dc11c12f0a67eb682b5265f1a9c331dcff0e6748694610a6c4c8e2d2b369a564",
+    "size_bytes": 11864
+  },
+  "instance_origins": {
+    "EB_CSLDT": {
+      "source": "full_sample",
+      "symbol": "EB88.DCE",
+      "mode": "best_single",
+      "scenario_index": {
+        "path": "/root/quant/cta_developer/data/pipeline/cross_session_standalone_eb_day_all_live_revalidate_20270101/full_sample/scenario_index.json",
+        "sha256": "f72198fba99bc56b94a596733c3a5e4962d1dd9a6472d6979b0cb9a649225a07",
+        "size_bytes": 5108
+      },
+      "scenario_summary": {
+        "path": "/root/quant/cta_developer/data/pipeline/cross_session_standalone_eb_day_all_live_revalidate_20270101/full_sample/day_all/scenario_summary.json",
+        "sha256": "c4ebf50be9029d4916786624e8d9526c710329bb0e0da4e3bca42acbba3043fc",
+        "size_bytes": 4880
+      },
+      "research_manifest": {
+        "path": "/root/quant/cta_developer/data/pipeline/cross_session_standalone_eb_day_all_live_revalidate_20270101/research_manifest.json",
+        "sha256": "2292935bcfb08b9a9a5c419498adabb6e67f0bfd13a66b0f48d5560f679546bc",
+        "size_bytes": 9642,
+        "pipeline_id": "cross_session_standalone_eb_day_all_live_revalidate_20270101",
+        "evidence_level": "discovery_full_sample"
+      },
+      "manifest_status": "bound",
+      "scenario": "day_all",
+      "config_signature": "bc9a04ae3eb476a320e2b6a7bcdb962c03ea1c53c2fd078513400bb3f2c46c13",
+      "evidence_level": "discovery_full_sample",
+      "optimization_method": "vnpy_native_ga",
+      "audit_passed": true,
+      "rating": "yellow",
+      "plateau_score": 0.3786,
+      "overfit_risk": "low",
+      "lots": 1
+    },
+    "AG_CSLDT": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "AU_CSLDT": {
+      "source": "static_manual",
+      "external_class": false
+    },
+    "SN_CSLDT": {
+      "source": "static_manual",
+      "external_class": false
+    }
+  },
+  "allow_full_sample": true,
+  "full_sample_confirmation": {
+    "confirmed_by": "user",
+    "confirmed_at": "2027-01-01T11:10:33+08:00",
+    "note": "用户明确接受EB discovery_full_sample、yellow及2024/2025年净亏损的证据状态，特批本次当前源码重新验证后的day_all候选并入现有跨时段live。provenance继续保留discovery_full_sample标记。"
+  },
+  "manual_lots": {
+    "EB88.DCE": 1
+  },
+  "lots_confirmation": {
+    "confirmed_by": "user",
+    "confirmed_at": "2027-01-01T11:10:33+08:00",
+    "note": "用户通过结构化问题确认EB特批实盘部署1手，并入cross_session_ag_au_sn_live，审核后允许推送cta_live_deploy。"
+  },
+  "external_instances": [],
+  "deploy_warnings": [],
+  "setting_change_requires_new_validation": true
+}
