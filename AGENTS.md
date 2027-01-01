@@ -107,7 +107,8 @@ cta_live_deploy/
 ## CTA 主组合 live 账户（cross_session_main_live）
 
 - 2027-01-01 起将 `paper_cross_session_main` 与 `cross_session_ag_au_sn_live` 去重合并为唯一主账户 `cross_session_main_live`，共 15 个实例。旧配置分别归档至 `configs/_archive/paper_cross_session_main_20270101/`、`configs/_archive/cross_session_ag_au_sn_live_20270101/`；交易服务器切换与重启由用户决定。
-- 当前构成：RP_T 目标 30 手，RP_IC/RP_IF 目标 0；IC/IM 各 2 个 LDT 实例且各 1 手；PT 两个 LDT 实例各 1 手；LC 一个 LDT 实例固定 2 手；AG/AU/EB 各 1 手；SN 保留 `sn_CSLDT` 与 `sn_CSLDT2` 两组不同参数、各 1 手，合计 2 手。RP_IC/RP_IF/RP_T 继续作为交易服务器既有外部实例。
+- 当前构成：RP_T 目标 30 手，RP_IC/RP_IF 目标 0；IC/IM 各 2 个 LDT 实例且各 1 手；PT 两个 LDT 实例各 1 手；LC 一个 LDT 实例固定 2 手；AG/EB 各 1 手、AU 3 手；SN 保留 `sn_CSLDT` 1 手与 `sn_CSLDT2` 2 手，合计 3 手。RP_IC/RP_IF/RP_T 继续作为交易服务器既有外部实例。
 - 去重规则：商品 live 中的 AG/AU/EB 与主配置重复，不再并入；商品 live 的 SN 与 `sn_CSLDT` 重复，仅保留主配置中的两组 SN 参数。除 EB 使用 2027-01-01 当前源码重验参数外，其余实例与原主配置逐项一致。
 - 配置 `configs/cross_session_main_live/cta_strategy_setting.json`，策略副本 `strategies/cross_session_limited_dual_thrust_strategy.py`，来源 `configs/cross_session_main_live/research_provenance.json`。EB `day_all` 绑定当前源码全样本 GA 清单（1952 笔、Sharpe 0.7918、yellow）；SN 旧 WFO/full_sample 来源继续保留 `legacy_missing` 警告，证据等级不升级。
 - 历史：商品 live 于 2026-12-28 部署 AG/AU/SN，2027-01-01 新增 EB；用户明确选择 AU 1 手并覆盖原组合 0 手结论，AG/AU/SN/EB 及本次统一主账户均未重新做组合优化，手数以用户确认记录为准。
+- 2027-01-01 稳健增配：依据 `tasks/results/20270101-commodity-intraday-robustness-allocation.md`，AU `fixed_size` 1→3、`sn_CSLDT2` 1→2，其余实例与手数不变；商品合计 9→12 手，250 日三腿测算商品风险贡献 17.78%→32.48%，AU/SN 商品内部风险份额 35.52%/32.16%。组装配置 `tasks/configs/cross_session_main_live_robust_assemble_20270101.json`。

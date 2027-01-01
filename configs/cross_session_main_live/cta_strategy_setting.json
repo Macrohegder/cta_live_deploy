@@ -25,7 +25,7 @@
       "trailpercent": 0.5,
       "range_cap": 3.0,
       "need_lock": 0,
-      "fixed_size": 1,
+      "fixed_size": 2,
       "day_exit_hhmm": 1450,
       "night_exit_hhmm": 50,
       "range_session": 2,
@@ -62,13 +62,13 @@
       "trade_limit": 10,
       "trailpercent": 0.25,
       "range_cap": 2.0,
-      "short_tp_ban_reentry": 1,
-      "range_trigger_pct": 0,
       "short_tp_dd_pct": 0.0,
-      "daily_loss_limit": 0,
-      "bar_window": 1,
+      "short_tp_hhmm": 1400,
       "exit_hhmm": 0,
-      "short_tp_hhmm": 1400
+      "bar_window": 1,
+      "range_trigger_pct": 0,
+      "daily_loss_limit": 0,
+      "short_tp_ban_reentry": 1
     }
   },
   "IM_LDT_E2": {
@@ -83,13 +83,13 @@
       "need_lock": 1,
       "fixed_size": 1,
       "trade_limit": 30,
-      "short_tp_ban_reentry": 1,
-      "range_trigger_pct": 0,
       "short_tp_dd_pct": 0.0,
-      "daily_loss_limit": 0,
-      "bar_window": 1,
+      "short_tp_hhmm": 1400,
       "exit_hhmm": 0,
-      "short_tp_hhmm": 1400
+      "bar_window": 1,
+      "range_trigger_pct": 0,
+      "daily_loss_limit": 0,
+      "short_tp_ban_reentry": 1
     }
   },
   "IC_LDT_E1": {
@@ -104,13 +104,13 @@
       "need_lock": 1,
       "fixed_size": 1,
       "trade_limit": 4,
-      "short_tp_ban_reentry": 1,
-      "range_trigger_pct": 0,
       "short_tp_dd_pct": 0.0,
-      "daily_loss_limit": 0,
-      "bar_window": 1,
+      "short_tp_hhmm": 1400,
       "exit_hhmm": 0,
-      "short_tp_hhmm": 1400
+      "bar_window": 1,
+      "range_trigger_pct": 0,
+      "daily_loss_limit": 0,
+      "short_tp_ban_reentry": 1
     }
   },
   "IC_LDT_E2": {
@@ -125,13 +125,13 @@
       "need_lock": 1,
       "fixed_size": 1,
       "trade_limit": 4,
-      "short_tp_ban_reentry": 1,
-      "range_trigger_pct": 0,
       "short_tp_dd_pct": 0.0,
-      "daily_loss_limit": 0,
-      "bar_window": 1,
+      "short_tp_hhmm": 1400,
       "exit_hhmm": 0,
-      "short_tp_hhmm": 1400
+      "bar_window": 1,
+      "range_trigger_pct": 0,
+      "daily_loss_limit": 0,
+      "short_tp_ban_reentry": 1
     }
   },
   "RP_IC": {
@@ -167,13 +167,13 @@
       "trade_limit": 5,
       "trailpercent": 1.25,
       "range_cap": 3.0,
-      "short_tp_ban_reentry": 1,
-      "range_trigger_pct": 0,
       "short_tp_dd_pct": 0.0,
-      "daily_loss_limit": 0,
-      "bar_window": 1,
+      "short_tp_hhmm": 1400,
       "exit_hhmm": 0,
-      "short_tp_hhmm": 1400
+      "bar_window": 1,
+      "range_trigger_pct": 0,
+      "daily_loss_limit": 0,
+      "short_tp_ban_reentry": 1
     }
   },
   "PT_LDT_E2": {
@@ -188,13 +188,13 @@
       "trade_limit": 5,
       "trailpercent": 1.25,
       "range_cap": 4.0,
-      "short_tp_ban_reentry": 1,
-      "range_trigger_pct": 0,
       "short_tp_dd_pct": 0.0,
-      "daily_loss_limit": 0,
-      "bar_window": 1,
+      "short_tp_hhmm": 1400,
       "exit_hhmm": 0,
-      "short_tp_hhmm": 1400
+      "bar_window": 1,
+      "range_trigger_pct": 0,
+      "daily_loss_limit": 0,
+      "short_tp_ban_reentry": 1
     }
   },
   "LC_LDT_E1": {
@@ -209,13 +209,13 @@
       "trade_limit": 30,
       "trailpercent": 1.7,
       "range_cap": 2.0,
-      "short_tp_ban_reentry": 1,
-      "range_trigger_pct": 0,
       "short_tp_dd_pct": 0.0,
-      "daily_loss_limit": 0,
-      "bar_window": 1,
+      "short_tp_hhmm": 1400,
       "exit_hhmm": 0,
-      "short_tp_hhmm": 1400
+      "bar_window": 1,
+      "range_trigger_pct": 0,
+      "daily_loss_limit": 0,
+      "short_tp_ban_reentry": 1
     }
   },
   "ag_CLDT": {
@@ -240,7 +240,7 @@
     "setting": {
       "k1": 0.3,
       "k2": 0.9,
-      "fixed_size": 1,
+      "fixed_size": 3,
       "trailpercent": 0.5,
       "range_cap": 2.0,
       "need_lock": 0,

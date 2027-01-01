@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "account": "cross_session_main_live",
-  "generated_at": "2027-01-01T12:22:46.690752",
+  "generated_at": "2027-01-01T17:01:50.648613",
   "mode": "assemble_deploy",
   "setting": {
     "path": "/root/quant/cta_live_deploy/configs/cross_session_main_live/cta_strategy_setting.json",
-    "sha256": "f07fb980a719fe5e429dea6779591a4ff77283549d522c52d77ec53aaceb97d8",
+    "sha256": "bb16f8d1bd77fca7c8b8d5e8537d15709df74496ea5c843b9cc74ae3df70e658",
     "size_bytes": 5971
   },
   "assemble_config": {
-    "path": "/root/quant/tasks/configs/cross_session_main_live_assemble_20270101.json",
-    "sha256": "28e9354b2d6869f271f9ada35ee66fc95b4629944027943946897c83e3873402",
-    "size_bytes": 7148
+    "path": "/root/quant/tasks/configs/cross_session_main_live_robust_assemble_20270101.json",
+    "sha256": "ce00054fa7d971160b80fdb320efbc7cd1ecbb1808d13c241d4ca0c87240e723",
+    "size_bytes": 7135
   },
   "strategy_source": {
     "path": "/root/quant/cta_live_deploy/strategies/cross_session_limited_dual_thrust_strategy.py",
@@ -65,7 +65,7 @@
       "rating": "green",
       "plateau_score": 0.4304,
       "overfit_risk": "low",
-      "lots": 1
+      "lots": 2
     },
     "eb_CSLDT": {
       "source": "full_sample",
@@ -151,17 +151,17 @@
   "allow_full_sample": true,
   "full_sample_confirmation": {
     "confirmed_by": "user",
-    "confirmed_at": "2027-01-01T12:08:12+08:00",
-    "note": "用户确认统一主账户继续保留SN/EB discovery_full_sample证据及全样本特批标记，不升级为WFO/OOS。SN night_all与EB day_all均按既有来源组装，EB使用20270101当前源码重验清单。"
+    "confirmed_at": "2027-01-01T17:00:06+08:00",
+    "note": "用户确认按稳健增配报告首选方案，将SN_E2由1手增至2手，延续既有discovery_full_sample特批及证据标记，不升级为WFO/OOS；EB保持1手及既有来源。"
   },
   "manual_lots": {
-    "SN88.SHFE": 2,
+    "SN88.SHFE": 3,
     "EB88.DCE": 1
   },
   "lots_confirmation": {
     "confirmed_by": "user",
-    "confirmed_at": "2027-01-01T12:08:12+08:00",
-    "note": "用户确认去重后15实例：AG/AU/EB各1手，SN两组不同参数各1手合计2手；T目标30手、IC/IM四个LDT实例及其他实例和手数不变。审核后允许推送并归档旧配置。"
+    "confirmed_at": "2027-01-01T17:00:06+08:00",
+    "note": "用户确认按稳健增配报告首选方案修改并提交Git：AU fixed_size由1增至3、sn_CSLDT2由1增至2，SN总手数由2增至3；其余实例与手数不变。审核后允许提交并推送cta_live_deploy。"
   },
   "external_instances": [
     "RP_IC",
