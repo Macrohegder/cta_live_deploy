@@ -153,7 +153,8 @@ def validate_cta_config(config_path: Path, verbose: bool = True, strategies_dir:
     return True
 
 
-def validate_all(configs_dir: Path, verbose: bool = True, strategies_dir: Optional[Path] = None) -> bool:
+def validate_all(configs_dir: Path, verbose: bool = True, strategies_dir: Optional[Path] = None,
+                 skip_instances: Optional[set] = None) -> bool:
     all_ok = True
     for account_dir in sorted(configs_dir.iterdir()):
         if not account_dir.is_dir():
@@ -165,7 +166,8 @@ def validate_all(configs_dir: Path, verbose: bool = True, strategies_dir: Option
         print(f"# 账户: {account_dir.name}")
         print(f"{'#'*60}")
         try:
-            validate_cta_config(config_file, verbose=verbose, strategies_dir=strategies_dir)
+            validate_cta_config(config_file, verbose=verbose, strategies_dir=strategies_dir,
+                                skip_instances=skip_instances)
         except Exception as e:
             print(f"\n[FAIL] {e}")
             all_ok = False
@@ -186,7 +188,8 @@ def main():
     skip_instances = {name for name in args.skip_instances.split(",") if name}
     try:
         if args.all:
-            ok = validate_all(ROOT / "configs", verbose=verbose, strategies_dir=strategies_dir)
+            ok = validate_all(ROOT / "configs", verbose=verbose, strategies_dir=strategies_dir,
+                              skip_instances=skip_instances)
             sys.exit(0 if ok else 1)
         elif args.config:
             validate_cta_config(Path(args.config), verbose=verbose, strategies_dir=strategies_dir,
