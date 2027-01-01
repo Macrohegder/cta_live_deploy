@@ -63,39 +63,73 @@ cta_live_deploy/
 ## 主力合约自动换月
 
 - 脚本：`scripts/roll_dominant_contracts.py`（`--dry-run` 只看不动，`--account <id>` 指定账户）。
-- 规则：以 `rqdatac.futures.get_dominant(root, rank=1)`（米筐主力规则）为准，扫描 `configs/*/cta_strategy_setting.json`，合约不一致则备份（`*.bak_<时间戳>`）后改写，并自动跑 `validate_settings.py` 校验。
-- 调度：系统 crontab 每日 08:45（开盘前）执行，日志 `logs/roll_dominant_cron.log` 与 `logs/roll_dominant.log`。
+- 规则：以 `rqdatac.futures.get_dominant(root, rank=1)`（米筐主力规则）为准，扫描 `configs/*/cta_strategy_setting.json`，合约不一致则备份到 `logs/config_backups/<account>/`（gitignore 覆盖，不再写入活跃配置目录）后改写，并自动跑 `validate_settings.py` 校验。
+- 调度：2026-12-20 起每日 08:45 自动 cron 已撤销，仅保留手动执行；历史日志为 `logs/roll_dominant_cron.log` 与 `logs/roll_dominant.log`。
 - 2026-07-20 建立；当日首次全量执行，13 个账户从 2607 系列换月到 2608（股指期货 2607 于 07-17 到期）。
+- 2026-10-17 起：实际发生换月时推送 Telegram（逐实例列旧→新合约），并提示 trailing 状态类策略（cinco 等）换月重启后止损/峰值状态在新合约价格尺度上重建、与 paper 回放口径可能短期分叉。
 
-## 组合策略 paper 运行器（paper_cmd42_lf）
+## 组合策略 paper 通用运行框架（paper_cmd42_lf 已下线）
 
-- 脚本：`scripts/run_portfolio_paper.py`（PAPER ONLY，无 gateway、无实盘下单路径），首个 `vnpy_portfoliostrategy` paper 运行器。
-- 形态：日度批处理重放（与 paper_ldt / paper_rsimr_ih 同一惯例），非常驻进程；`FakeStrategyEngine` 从 ClickHouse 回放 326 根日线（889/888 连续合约），逐日调 `on_bars` 得当日目标手数。
-- 配置：`configs/paper_cmd42_lf/runner_config.json`（仅 runner 层设置）；策略参数唯一来源 = `/root/quant/portfolio_strategy/configs/futures_carver_cmd42_lf.json`（只读注入，禁止复制进本仓库）。
-- 校验：`scripts/validate_portfolio_settings.py configs/paper_cmd42_lf/runner_config.json`（独立于 validate_settings.py）。
-- 换月：`--update-contracts` 用 rqdatac 主力规则生成 `configs/paper_cmd42_lf/live_contracts.json`（crontab 每周一 08:50）。
-- 日志：`logs/portfolio_cmd42_lf/target_<date>.json`；crontab `40 23 * * 1-5` 每日运行（rq_data 23:00 更新之后）。
-- 2026-08-04 建立；部署报告 `/root/quant/tasks/results/2026-08-04-cta_live_deploy-cmd42-lf-paper-deploy.md`。
+- `paper_cmd42_lf` 于 2026-08-04 建立、2026-08-05 在提交 `27245df` 中退役；配置与 cron 已移除，部署报告保留在 `/root/quant/tasks/results/2026-08-04-cta_live_deploy-cmd42-lf-paper-deploy.md`。当前无活跃组合 paper 账户，不得根据历史示例直接恢复调度。
+- 通用脚本：`scripts/run_portfolio_paper.py`（PAPER ONLY，无 gateway、无实盘下单路径），保留手工执行和历史研究能力；配置统一通过 `--config <runner_config.json>` 显式传入。
+- 形态：日度批处理重放，非常驻进程；`FakeStrategyEngine` 从 ClickHouse 回放日线，逐日调 `on_bars` 得目标手数。校验使用 `scripts/validate_portfolio_settings.py <runner_config.json>`。
+- 换月：`--update-contracts` 用 rqdatac 主力规则生成所传 runner 配置指定的 `live_contracts.json`；是否恢复调度必须另行经用户确认。
+- 逐日盈亏账本（2026-10-31 新增）：正式日度运行幂等覆写 `logs/<log_dir>/daily_pnl.csv`（date,gross_pnl,commission,slippage,net_pnl,equity；收盘价成交 + 佣金 + 1 跳滑点，与回测口径一致；回放含 warmup 全段覆写，preopen/dry-run 不写），供历史 ERC 数据与研究拼接。
+- 数据就绪守卫（2026-11-06 新增）：正式批处理可按 rqdatac 日历检查全部品种日线是否更新，未齐则有界等待；超时带 `data_lag_symbols` 写账本并告警。该机制属于历史 paper 框架能力，当前无活跃 cron。
+- 未吸收盘前单对账（2026-11-06 新增）：preopen 出单成功时记录 `position_deltas`；下次 preopen 在账本滞后时并入已出单，缺字段则阻断，供历史审计及任何后续单独批准的组合 paper 账户复用。
 
-## 组合策略 paper 运行器（paper_carver_au）
+## 组合策略 paper 运行器（paper_carver_au，已下线）
 
-- 2026-08-21 建立：AU889 Carver 双向连续 forecast paper，2 实例口径（资金 200 万，vol_target 10%），复刻 paper_carver_lh 形态。
-- 配置 `configs/paper_carver_au/runner_config.json`；策略参数唯一来源 = `/root/quant/portfolio_strategy/configs/futures_carver_au889_paper.json`（只读注入）。信号 AU889.SHFE，live 合约映射（当前 AU2610）仅用于手数落地展示。
-- 日志 `logs/portfolio_carver_au/target_<date>.json`；crontab `40 23 * * 1-5` 每日运行（rq_data 23:00 更新之后）+ 周一 08:50 `--update-contracts` 换月。
-- 仓位变动通知：`scripts/notify_carver_au_change.py`（2026-08-23 新增），链接在 23:40 日度运行之后——对比最新两份 target json，目标手数变化或当日有模拟成交时发 Telegram，空仓不变不推送；`--force` 可强制推送当前状态（测试用）。
+- 2026-08-21 建立、2026-10-24 下线：用户确认 AU 已由 cmd37 覆盖，不再单独维护 AU Carver。
+- 配置归档至 `configs/_archive/paper_carver_au_20261024/`；工作日 23:40 日度运行和周一 08:50 换月 cron 已撤销，历史 `logs/portfolio_carver_au/` 与研究产物保留；ERC 引擎、月度体检和部署对账中的独立 AU 数据腿同步移除。
+- 通用仓位变动通知仍使用 `scripts/notify_carver_au_change.py --config <runner_config.json>`；2026-10-24 起 `--config` 为必填，不再默认回退到 AU。
 
-## 组合策略 paper 运行器（paper_carver_lh，已下线）
+## 组合策略 paper 运行器（paper_cmd37，已下线）
 
-- 2026-08-10 建立、2026-08-11 下线：LH 生猪 Carver 双向 paper 被 cinco LH 日内 3 实例替换（用户决定，cinco R3 差异化 ensemble Sharpe/Calmar 双超 carver 基准）。
-- 配置已归档至 `configs/_archive/paper_carver_lh_20260811/`；cron（工作日 23:40 日度运行、周一 08:50 换月）已移除；历史 target 日志保留在 `logs/portfolio_carver_lh/`。
+- 1000w paper_cmd37 于 2026-10-20 建立、2026-10-22 停止跟踪，原有日度、盘前和换月 cron 当时已撤销。
+- 配置已归档至 `configs/_archive/paper_cmd37_20261022/`，一次性 500w 建仓配置归档至 `configs/_archive/paper_cmd37_500w_build_20261022/`；历史账本 `logs/portfolio_cmd37/` 保留作记录；500w 后继账户 paper_cmd37_500w 已于 2026-12-02 停止维护并归档。
 
-## CTA 日内 paper 账户（paper_cinco_lh）
+## 组合策略 paper 运行器（paper_cmd37_500w，已下线）
 
-- 2026-08-11 建立：cinco LH 生猪第 3 轮差异化 3 参数组，3 个独立实例各 1 手（日内策略铁律：mean_pnl 等权 = 独立实例各 1 手）。
-- 配置 `configs/paper_cinco_lh/cta_strategy_setting.json`（LH_CINCO_E1/E2/E3，CincoStrategy，`fixed_size=1`）；参数唯一来源 = `cta_developer/data/pipeline/cinco_lh888_wfo_r3/diverse/selection_result.json` 的 selected 字段。
-- 信号/执行分离：`signal_vt_symbol=LH888.DCE`（LH889 负价失真按铁律回退 888；日内 888/889 等价），执行合约为 rqdatac 主力（当前 LH2611.DCE，每日 08:45 roll_dominant_contracts.py 自动换月）。
-- 运行载体：无常驻进程，与 paper_ldt 同一惯例——每日 19:25 `run_daily_pnl_report.py` 日度回放生成 PnL 日报（`tasks/configs/daily_pnl_reporter.json` 已显式登记，`min_bars=200`：LH 无夜盘完整交易日仅 225 根 1m bar，全局默认 230 会误判数据不完整）。日内自执行，不入 23:50 目标仓位推送。
-- 挖掘/ensemble 报告：`tasks/results/20260810-cta_developer-cinco-lh-r3-diverse-ensemble.md`。
+- 2026-10-22 建立，2026-12-02 用户确认停止日常维护、不再生成交易清单并清除相关程序任务。
+- 工作日 09:02 换月预警、19:03 盘前清单、23:50 日度运行与仓位推送 cron 均已撤销；19:10 四账户合并算法单 cron 同步撤销。
+- 配置归档至 `configs/_archive/paper_cmd37_500w_20261202/`；历史账本、日志、算法单与研究产物保留。策略源码和 `portfolio_strategy` 研究配置不删除。
+- 该账户与 Carver LC/SI/LH 已于同日从 ERC 账本、部署对账、20:00 统计和月度体检中整体移除。
+
+## 组合策略 paper 运行器（paper_dom_intl_ls_k8，已下线）
+
+- 2026-11-06 建立，2026-11-19 用户确认不再维护且不上线。k8 策略源码、回测入口、策略配置、paper 配置与任务 spec 已删除；工作日 09:04 换月预警、19:04 盘前清单、23:56 日度运行及仓位变动推送 cron 已撤销。
+- 历史账本 `logs/portfolio_dom_intl_ls_k8/`、运行日志与研究报告保留作记录；该账户从未接入实盘、ERC 账本或 20:00 策略统计，其他 paper 账户与通用运行器不变。
+
+## 单品种 Carver paper（paper_carver_lc/si/lh，已下线）
+
+- 2026-10-22 建立，2026-12-02 用户确认停止日常维护、不再生成交易清单并清除相关程序任务。
+- 工作日 08:56/08:58/08:59 换月、19:00/19:01/19:02 盘前清单、23:44/23:46/23:48 日度运行与仓位推送 cron 均已撤销。
+- 配置分别归档至 `configs/_archive/paper_carver_{lc,si,lh}_20261202/`；历史账本、日志、算法单与研究产物保留。策略源码和 `portfolio_strategy` 研究配置不删除。
+- `cinco_lh_live` 不受本次清理影响，配置保留，通用换月仅手动执行。
+
+## 每日算法单合并推送（merge_daily_algo_csvs.py，已停用）
+
+- 原仅服务 paper_carver_lc/si/lh 与 paper_cmd37_500w 四账户；2026-12-02 随四账户停止维护，19:10 合并推送 cron 已撤销，不再生成新的合并交易清单。
+- 脚本已移至 `scripts/_archive/merge_daily_algo_csvs.py`，仅作历史审计；`logs/algo_orders_merged/` 历史合并 CSV 保留作记录，不属于活跃任务；四账户专属 preopen 任务也已全部撤销。
+
+## CTA paper 账户（paper_cinco_lh / paper_cinco_lc_cj，已下线）
+- 2026-10-24 用户确认下线：LH/LC 改由独立 Carver 策略覆盖，CJ 的 cinco 纯空 paper 一并停止。配置分别归档至 `configs/_archive/paper_cinco_lh_20261024/`、`configs/_archive/paper_cinco_lc_cj_20261024/`。
+- 两个账户已从 `tasks/configs/daily_pnl_reporter.json` 和自动发现中移除，20:00 统计中的 cinco LH 段同步删除；历史日报、研究配置和策略源码保留。
+- `cinco_lh_live` 不在本次 paper 清理范围内，配置与运行保持不变。
+
+## CTA paper 账户（paper_rsimr_ih，已下线）
+
+- 2026-08-04 建立、2026-10-30 下线：rsimr IH 只做多 ensemble（RsiMeanReversionEnsembleStrategy 单实例 hard_vote_3，max_lots=1，signal_vt_symbol=IH889），用户确认与 IM 跨月 paper 一并下线。
+- 配置归档至 `configs/_archive/paper_rsimr_ih_20261030/`；`strategies/rsi_mean_reversion_strategy.py` 与 `strategies/rsi_mean_reversion_ensemble_strategy.py` 同步副本已删除（源保留在 `cta_developer/cta/strategies/`）；日报器 auto_discover 不再拾取；ERC 引擎/部署对账/月度体检与 20:00 统计推送中的 rsimr 段同步移除；历史日报与研究配置保留。
+
+## CTA 日内 live 账户（cinco_lh_live）
+
+- 2026-08-24 部署（git 98e27f9）：cinco LH 三实例（LH_CINCO_E1/E2/E3，与 paper_cinco_lh 同参数同固定 1 手），运行于交易服务器（从本仓库 git pull）。
+- 配置 `configs/cinco_lh_live/cta_strategy_setting.json`（vt_symbol 随 `roll_dominant_contracts.py` 手动换月，当前 LH2703.DCE；三实例均显式 `direction=0` 双向；`signal_vt_symbol=LH888.DCE` 仅元数据，add_strategy 前 pop，live 直接跑真实合约 tick）。
+- 持仓可见性：`scripts/report_live_positions.py`（2026-10-17 新增）读取交易服务器 `cta_strategy_data.json`（vnpy 自动持久化 pos），每日收盘后推送实例持仓到 Telegram；cron 行需在交易服务器上手工加一次（见脚本 docstring）。
+- 换月通知：`roll_dominant_contracts.py` 在实际发生换月时推送 Telegram（2026-10-17 新增），并提示 trailing 状态类策略换月重启后的状态重建分叉风险。
+- 2027-01-01 仓库治理清理：策略 `direction` 参数与三实例配置同步补齐，R1–R5 全部通过；账户已纳入 `deploy-manifest.json`，checksum 与 setting 一致。
 
 ## CTA 日内 paper 账户（paper_kama_ic，已下线）
 

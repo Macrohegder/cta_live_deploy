@@ -96,13 +96,15 @@ def roll_account(config_path: Path, dominant_map: dict, dry_run: bool) -> list:
         logger.info('[%s] dry-run，不写盘', config_path.parent.name)
         return rolls
 
-    # 备份后写盘
+    # 备份写入被 gitignore 的 logs，避免在活跃配置目录积累未跟踪文件
     ts = datetime.now().strftime('%Y%m%d_%H%M%S')
-    backup = config_path.with_suffix(f'.json.bak_{ts}')
+    backup_dir = LOG_DIR / 'config_backups' / config_path.parent.name
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    backup = backup_dir / f'{config_path.stem}.bak_{ts}.json'
     backup.write_text(json.dumps(setting, indent=2, ensure_ascii=False))
     with open(config_path, 'w') as f:
         json.dump(setting, f, indent=2, ensure_ascii=False)
-    logger.info('[%s] 已更新配置，备份: %s', config_path.parent.name, backup.name)
+    logger.info('[%s] 已更新配置，备份: %s', config_path.parent.name, backup)
 
     # 校验
     if VALIDATE_SCRIPT.exists():
